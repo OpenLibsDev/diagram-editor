@@ -1,0 +1,47 @@
+{
+  "name": "@openlibsdev/diagram-editor",
+  "version": "1.0.0",
+  "description": "Diagram model and drawing: flowcharts, org charts, network and electrical diagrams. Shapes, connectors with automatic routing, groups, pages, templates, export to SVG, PNG and PDF. No DOM needed for the model.",
+  "type": "module",
+  "main": "./src/diagram-editor.js",
+  "module": "./src/diagram-editor.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/diagram-editor.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "openlibs",
+    "esm",
+    "browser",
+    "diagram",
+    "editor"
+  ],
+  "license": "MIT",
+  "author": "OpenLibsDev",
+  "homepage": "https://openlibs.dev/en/app/diagram-editor/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenLibsDev/diagram-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenLibsDev/diagram-editor/issues"
+  },
+  "dependencies": {
+    "@openlibsdev/font-forge": "^1.0.0",
+    "@openlibsdev/image-forge": "^1.0.0",
+    "jspdf": "^2.5.2"
+  }
+}
