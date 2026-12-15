@@ -159,7 +159,7 @@ The full reference, in 29 languages: https://openlibs.dev/en/lib/diagram-editor/
 
 | `@openlibsdev/font-forge` | `^1.0.0` | MIT |
 | `@openlibsdev/image-forge` | `^1.0.0` | MIT |
-| `jspdf` | `^2.5.2` | MIT |
+| `jspdf` | `^4.2.1` | MIT |
 
 
 Every third-party component and its license: https://openlibs.dev/en/licenses/
