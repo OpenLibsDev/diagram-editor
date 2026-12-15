@@ -1,4 +1,4 @@
-// Type definitions for @openlibsdev/diagram-editor 1.0.0
+// Type definitions for @openlibsdev/diagram-editor 1.0.1
 // Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/diagram-editor/
 /** Diagram model and drawing: flowcharts, org charts, network and electrical diagrams. Shapes, connectors with automatic routing, groups, pages, templates, export to SVG, PNG and PDF. No DOM needed for the model. */
 declare const DiagramEditor: {

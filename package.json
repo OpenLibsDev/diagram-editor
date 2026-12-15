@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/diagram-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Diagram model and drawing: flowcharts, org charts, network and electrical diagrams. Shapes, connectors with automatic routing, groups, pages, templates, export to SVG, PNG and PDF. No DOM needed for the model.",
   "type": "module",
   "main": "./src/diagram-editor.js",

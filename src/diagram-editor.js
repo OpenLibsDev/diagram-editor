@@ -52,7 +52,7 @@
 import { textFontData } from "@openlibsdev/font-forge";
 import { listNamedColors, namedColorTexts, findNamedColor, encode as forgeEncode } from "@openlibsdev/image-forge";
 
-const APP = { name: "Diagram-Editor", version: "1.0.0", created: "2026-11-14" };
+const APP = { name: "Diagram-Editor", version: "1.0.1", created: "2026-11-14" };
 
 /* ===== shapes ===== */
 const r2 = (n) => Math.round(n * 100) / 100;
