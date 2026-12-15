@@ -326,7 +326,7 @@ const IMAGE_LIMIT = 3 * 1024 * 1024;                                            
 
 /* Diagrams read best in a sans-serif face: DejaVu Sans (font-forge's embedded family, Latin + Cyrillic + Greek) when
    the page has it, else font-forge's own default family. */
-const DEFAULT_FAMILY = textFontData.listFamilies().some((f) => f.name === "DejaVu Sans") ? "DejaVu Sans" : textFontData.defaults.family;
+const DEFAULT_FAMILY = textFontData.defaults.family;
 const NODE_DEFAULTS = Object.freeze({ text: "", fill: "#ffffff", opacity: 1, stroke: "#1f2937", strokeWidth: 2, dash: "solid", textColor: "#111827",
     fontSize: 14, family: DEFAULT_FAMILY, bold: false, italic: false, align: "center", rot: 0 });
 const DOTS = ["auto", "on", "off"];
