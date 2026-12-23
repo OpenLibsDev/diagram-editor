@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Első lépések",
+   "A beállítások bal oldalon, a rajzterület jobb oldalon található (telefonon a rajzterület van felül). Kattintson egy alakzatra a „Alakzatok” kártyán: a nézet közepén jelenik meg. Vagy válasszon kész ábrát a „Sablonok és elrendezés” kártyán, és alakítsa át. Minden az Ön eszközén készül; semmi sem töltődik fel."
+  ],
+  [
+   "Alakzatok és szöveg",
+   "Az alakzat húzással mozgatható, a keret kis négyzeteinek húzásával átméretezhető. Dupla kattintással a szöveg közvetlenül a helyén írható be: a Ctrl+Enter megtartja a szöveget, az Esc elveti a módosítást. Ugyanez a szöveg, a betűtípus, a méret, a félkövér és a dőlt stílus a „Szöveg és betűtípus” kártyán is megtalálható, a szövegszínnel és az igazítással együtt. A hosszú szöveg az alakzaton belül törik."
+  ],
+  [
+   "Összekötők",
+   "Jelöljön ki egy alakzatot: az oldalain négy kerek pont jelenik meg. Húzzon egy pontból egy másik alakzatra, és létrejön az összekötő; csatlakoztatva marad, és mozgatáskor követi mindkét alakzatot. Üres helyen elengedve szabad vége marad, amelyet később ráhúzhat egy alakzatra. Telefonon használja a „Összekötés” eszközt: koppintson az első, majd a második alakzatra. A „Stílus” kártyán választható az összekötő fajtája (egyenes, derékszögű, íves), a végein lévő nyilak és a vonalstílus; az összekötőnek felirata is lehet. Törések: a kijelölt összekötő minden szakaszán kis fogantyú van; húzza el a szakasz mozgatásához (a vonal derékszögű marad, a végei csatlakoztatva maradnak). Dupla kattintás a vonalon törést ad hozzá (húzható négyzet), dupla kattintás a négyzeten eltávolítja, a „Stílus” kártya „Törések visszaállítása” gombja pedig újra automatikusan vezeti a vonalat."
+  ],
+  [
+   "Kijelölés és elrendezés",
+   "A kattintás egy elemet jelöl ki, a Shift+kattintás hozzáadja a kijelöléshez, az üres helyen húzás mindent kijelöl a kereten belül, a Ctrl+A mindent kijelöl. Az „Elrendezés” kártya igazítja a kijelölt alakzatokat, egyenlővé teszi a közöket, módosítja a sorrendet, megkettőz és töröl. A nyílbillentyűk egy rácslépéssel mozgatják a kijelölést (Shifttel egy képponttal); a Ctrl+C, Ctrl+V és Ctrl+D másol, beilleszt és megkettőz; a Delete töröl."
+  ],
+  [
+   "Sablonok, elrendezés és oldal",
+   "A sablon a jelenlegi ábrát folyamatábrára, szervezeti ábrára, gondolattérképre vagy folyamatra cseréli; az „Visszavonás” visszahozza az előzőt. A „Fentről lefelé” és a „Balról jobbra” fába rendezi az összekötött alakzatokat. A „Oldal” kártyán állítható be a háttér vagy az átlátszóság, a rács megjelenítése, a rácshoz illesztés és az exportált kép margója."
+  ],
+  [
+   "Nézet, exportálás és projekt",
+   "Nagyítson a rajzterület feletti gombokkal vagy a Ctrl + egérgörgővel; a „Diagram illesztése” mindent megmutat, a „Nézet mozgatása” eszköz (vagy szóköz + húzás) a nézetet tolja el. Az „Exportálás” PNG, JPEG, WebP, SVG vagy PDF formátumban menti az ábrát, 1×–4× méretben, egészben vagy csak a kijelölést. A „Projekt mentése” .json fájlt készít, amely később az „Importálás” segítségével tölthető be. A munka a böngészőben is automatikusan mentődik: „Importálás” → „Nem mentett munka visszaállítása”. A „Visszavonás” és az „Újra” (Ctrl+Z, Ctrl+Y) minden módosításra érvényes; a „Napló” felsorolja, mi történt."
+  ],
+  [
+   "Szimbólumkészletek, képek és oldalak",
+   "Az alakzatok felett válasszon szimbólumkészletet: általános, folyamatábra, UML, ER, BPMN vagy hálózat. Az UML és ER összekötővégek (öröklés, aggregáció, varjúláb) a „Stílus” kártyán találhatók. A keret vagy a pool tároló: a címénél fogva húzva minden, ami benne van, vele mozog. Az „Kép hozzáadása” PNG, JPEG, WebP, GIF vagy SVG fájlt illeszt az ábrába; a projektben tárolódik. Az „Elrendezés” kártyán az alakzat 90°-kal elforgatható, az alakzatok pedig csoportosíthatók (Ctrl+G), hogy együtt legyenek kijelölve. A rajzterület alatt vannak a projekt oldalai: adjon hozzá oldalt, nevezze el, törölje. Az exportálás GIF, TIFF és BMP formátumot, az összes oldalt tartalmazó PDF-et, nagy ábrákhoz valós méretű, A4-es lapokra bontott PDF-et és nyomtatást is kínál."
+  ],
+  [
+   "Kép a diagram alatt",
+   "A „Háttér” kártyán válassza a „Kép” lehetőséget és egy fájlt, vagy küldjön ide képet egy másik alkalmazásból, és jelölje be: „Hová kerüljön: Háttér”. A kép a rajz alatt, a lap színén fekszik, és kitölti a mentett területet; üres lap a kép méretét kapja. PNG-be, SVG-be, PDF-be és a projektbe is mentődik."
+  ]
+ ]
+}

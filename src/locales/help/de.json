@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Erste Schritte",
+   "Die Einstellungen stehen links, die Zeichenfläche rechts (auf dem Telefon liegt die Zeichenfläche oben). Klicken Sie in der Karte „Formen“ auf eine Form: Sie erscheint in der Mitte der Ansicht. Oder wählen Sie unter „Vorlagen und Anordnung“ ein fertiges Diagramm und ändern Sie es. Alles wird auf Ihrem Gerät gezeichnet, nichts wird hochgeladen."
+  ],
+  [
+   "Formen und Text",
+   "Ziehen Sie eine Form, um sie zu verschieben, und ziehen Sie an den kleinen Quadraten des Rahmens, um ihre Größe zu ändern. Ein Doppelklick auf eine Form lässt Sie den Text direkt an Ort und Stelle eingeben: Strg+Eingabe übernimmt den Text, Esc verwirft die Änderung. Derselbe Text, die Schrift, ihre Größe, Fett und Kursiv stehen in der Karte „Text und Schrift“; dort finden Sie auch Textfarbe und Ausrichtung. Langer Text wird innerhalb der Form umbrochen."
+  ],
+  [
+   "Verbinder",
+   "Wählen Sie eine Form aus: An ihren Seiten erscheinen vier runde Punkte. Ziehen Sie von einem Punkt zu einer anderen Form, und ein Verbinder entsteht; er bleibt befestigt und folgt beiden Formen beim Verschieben. Lassen Sie ihn auf einer leeren Stelle los, um ein freies Ende zu behalten, und ziehen Sie das Ende später auf eine Form. Auf dem Telefon eignet sich das Werkzeug „Verbinden“: Tippen Sie auf die erste Form, dann auf die zweite. In der Karte „Stil“ wählen Sie die Art des Verbinders (gerade, rechtwinklig, gebogen), die Pfeile an den Enden und die Linienart; ein Verbinder kann eine Beschriftung haben. Knicke: Ein ausgewählter Verbinder zeigt auf jedem Abschnitt einen kleinen Griff; ziehen Sie ihn, um den Abschnitt zu verschieben (die Linie bleibt rechtwinklig, die Enden bleiben befestigt). Ein Doppelklick auf die Linie fügt einen Knick hinzu (ein Quadrat, das Sie ziehen können), ein Doppelklick auf das Quadrat entfernt ihn, und „Knicke zurücksetzen“ in der Karte „Stil“ führt die Linie wieder automatisch."
+  ],
+  [
+   "Auswählen und Anordnen",
+   "Ein Klick wählt ein Objekt, Umschalt+Klick fügt es der Auswahl hinzu, Ziehen auf einer leeren Stelle wählt alles im Rahmen, Strg+A wählt alles. Die Karte „Anordnen“ richtet die gewählten Formen aus, macht die Abstände gleich, ändert die Reihenfolge, dupliziert und löscht. Die Pfeiltasten verschieben die Auswahl um einen Rasterschritt (mit Umschalt um ein Pixel); Strg+C, Strg+V und Strg+D kopieren, fügen ein und duplizieren; Entf löscht."
+  ],
+  [
+   "Vorlagen, Anordnung und Seite",
+   "Eine Vorlage ersetzt das aktuelle Diagramm durch ein Flussdiagramm, ein Organigramm, eine Mindmap oder einen Prozess; „Rückgängig“ holt das vorige zurück. „Von oben nach unten“ und „Von links nach rechts“ ordnen die verbundenen Formen als Baum an. In der Karte „Seite“ legen Sie den Hintergrund oder Transparenz fest, zeigen das Raster, schalten das Einrasten am Raster ein oder aus und wählen den Rand um das Diagramm im exportierten Bild."
+  ],
+  [
+   "Ansicht, Export und Projekt",
+   "Zoomen Sie mit den Schaltflächen über der Zeichenfläche oder mit Strg + Mausrad; „Diagramm einpassen“ zeigt alles, das Werkzeug „Ansicht verschieben“ (oder Leertaste + Ziehen) verschiebt die Ansicht. „Export“ speichert das Diagramm als PNG, JPEG, WebP, SVG oder PDF, in 1- bis 4-facher Größe, ganz oder nur die Auswahl. „Projekt speichern“ legt eine .json-Datei an, die Sie später über „Import“ laden. Ihre Arbeit wird außerdem automatisch im Browser gespeichert: „Import“ → „Nicht gespeicherte Arbeit wiederherstellen“. „Rückgängig“ und „Wiederholen“ (Strg+Z, Strg+Y) gelten für jede Änderung; das „Protokoll“ zeigt, was getan wurde."
+  ],
+  [
+   "Symbolsätze, Bilder und Seiten",
+   "Über den Formen wählen Sie einen Symbolsatz: Allgemein, Flussdiagramm, UML, ER, BPMN oder Netzwerk. Die Verbinderenden für UML und ER (Vererbung, Aggregation, Krähenfuß) stehen in der Karte „Stil“. Ein Rahmen oder Pool ist ein Container: Ziehen Sie ihn an seinem Titel, und alles darin bewegt sich mit. „Bild hinzufügen“ fügt eine PNG-, JPEG-, WebP-, GIF- oder SVG-Datei ins Diagramm ein; sie wird im Projekt gespeichert. In der Karte „Anordnen“ drehen Sie eine Form um 90° und gruppieren Formen (Strg+G), damit sie gemeinsam ausgewählt werden. Unter der Zeichenfläche liegen die Seiten des Projekts: Seite hinzufügen, benennen, löschen. Der Export bietet außerdem GIF, TIFF und BMP, ein PDF mit allen Seiten, ein PDF auf A4-Blättern in Originalgröße für große Diagramme und das Drucken."
+  ],
+  [
+   "Bild unter dem Diagramm",
+   "Wählen Sie in der Karte „Hintergrund“ „Bild“ und eine Datei, oder senden Sie ein Bild aus einer anderen App hierher und haken Sie „Wohin einfügen: Hintergrund“ an. Das Bild liegt unter der Zeichnung über der Seitenfarbe und füllt den gespeicherten Bereich; eine leere Seite bekommt die Größe des Bildes. Es wird in PNG, SVG, PDF und im Projekt gespeichert."
+  ]
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Fyrstu skrefin",
+   "Stillingarnar eru vinstra megin og teiknisvæðið hægra megin (í síma er teiknisvæðið efst). Smelltu á form á spjaldinu „Form“: það birtist í miðju sjónarhornsins. Eða veldu tilbúna mynd undir „Sniðmát og uppröðun“ og breyttu henni. Allt er teiknað á tækinu þínu; engu er hlaðið upp."
+  ],
+  [
+   "Form og texti",
+   "Dragðu form til að færa það og dragðu litlu ferningana á rammanum til að breyta stærð þess. Tvísmelltu á form til að skrifa textann á staðnum: Ctrl+Enter heldur textanum, Esc hættir við breytinguna. Sami texti, letrið, stærð þess, feitletrun og skáletrun eru á spjaldinu „Texti og letur“, ásamt lit textans og jöfnun. Langur texti brotnar í línur innan formsins."
+  ],
+  [
+   "Tengilínur",
+   "Veldu form: fjórir kringlóttir punktar birtast á hliðum þess. Dragðu frá punkti að öðru formi og tengilína er teiknuð; hún helst föst og fylgir báðum formunum þegar þú færir þau. Slepptu henni á auðu svæði til að skilja eftir lausan enda og dragðu endann á form síðar. Í síma skaltu nota verkfærið „Tengja“: pikkaðu á fyrra formið og svo það seinna. Á spjaldinu „Stíll“ velurðu gerð tengilínu (bein, hornrétt, bogin), örvar á endunum og línustíl; tengilína getur haft merkingu. Beygjur: valin tengilína sýnir lítið handfang á hverjum hluta; dragðu það til að færa hlutann (línan helst hornrétt og endarnir haldast fastir). Tvísmelltu á línuna til að bæta við beygju (ferningur sem má draga), tvísmelltu á ferninginn til að fjarlægja hana, og „Endurstilla beygjur“ á spjaldinu „Stíll“ leggur línuna aftur sjálfvirkt."
+  ],
+  [
+   "Val og röðun",
+   "Smellur velur eitt atriði, Shift+smellur bætir því við valið, dráttur á auðu svæði velur allt innan rammans, Ctrl+A velur allt. Spjaldið „Raða“ jafnar völdu formin, gerir bilin milli þeirra jöfn, breytir því hvað er fremst, tvítekur og eyðir. Örvalyklarnir færa valið um eitt hnitanetsskref (um einn díl með Shift); Ctrl+C, Ctrl+V og Ctrl+D afrita, líma og tvítaka; Delete eyðir."
+  ],
+  [
+   "Sniðmát, uppröðun og síða",
+   "Sniðmát skiptir núverandi mynd út fyrir flæðirit, skipurit, hugarkort eða ferli; „Afturkalla“ sækir þá fyrri aftur. „Ofan frá og niður“ og „Frá vinstri til hægri“ raða tengdu formunum sem tré. Á spjaldinu „Síða“ stillirðu bakgrunninn eða gerir hann gagnsæjan, sýnir hnitanetið, kveikir eða slekkur á gripi við hnitanetið og velur spássíuna kringum myndina í útfluttu myndinni."
+  ],
+  [
+   "Sýn, útflutningur og verkefni",
+   "Stækkaðu með hnöppunum fyrir ofan teiknisvæðið eða með Ctrl + músarhjóli; „Laga skýringarmynd að“ sýnir allt, verkfærið „Færa sýn“ (eða bilslá + dráttur) færir sýnina. „Flytja út“ vistar myndina sem PNG, JPEG, WebP, SVG eða PDF, í 1× til 4× stærð, alla eða aðeins valið. „Vista verkefni“ býr til .json-skrá sem þú getur hlaðið síðar með „Flytja inn“. Vinnan er líka vistuð sjálfkrafa í vafranum: „Flytja inn“ → „Endurheimta óvistaða vinnu“. „Afturkalla“ og „Endurtaka“ (Ctrl+Z, Ctrl+Y) gilda um allar breytingar; „Annáll“ sýnir hvað var gert."
+  ],
+  [
+   "Táknasöfn, myndir og síður",
+   "Fyrir ofan formin velurðu táknasafn: almennt, flæðirit, UML, ER, BPMN eða net. Endar tengilína fyrir UML og ER (erfðir, samsöfnun, krákufótur) eru á spjaldinu „Stíll“. Rammi eða laug er ílát: dragðu það á titlinum og allt sem er inni í því færist með. „Bæta við mynd“ setur PNG-, JPEG-, WebP-, GIF- eða SVG-skrá inn í myndina; hún er geymd í verkefninu. Á spjaldinu „Raða“ snýrðu formi um 90° og hópar form (Ctrl+G) svo þau séu valin saman. Undir teiknisvæðinu eru síður verkefnisins: bættu við síðu, gefðu henni nafn, eyddu henni. Útflutningur býður einnig GIF, TIFF og BMP, eitt PDF með öllum síðum, PDF skipt á A4-blöð í raunstærð fyrir stórar myndir, og prentun."
+  ],
+  [
+   "Mynd undir skýringarmynd",
+   "Í spjaldinu „Bakgrunnur“ veljið „Mynd“ og skrá, eða sendið mynd hingað úr öðru forriti og hakið við „Hvert á það að fara: Bakgrunnur“. Myndin liggur undir teikningunni, ofan á lit síðunnar, og fyllir svæðið sem er vistað; tóm síða fær stærð myndarinnar. Hún vistast í PNG, SVG, PDF og í verkefninu."
+  ]
+ ]
+}

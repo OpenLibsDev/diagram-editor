@@ -5,7 +5,9 @@
  * data to SVG and to a canvas.
  *
  * A diagram is a plain object (JSON):
- *   { version, page: { background, transparent, grid, snap, gridSize, padding },
+ *   { version, page: { background, transparent, grid, snap, gridSize, padding, image? },
+ *   page.image (optional): a picture under the drawing, over the background color: { src, fit: cover|contain|stretch|tile, opacity, w, h }
+ *   (w, h: the picture's own size, used by "tile"; the picture fills the export area),
  *     nodes: [{ id, type, x, y, w, h, rot, group, text, fill, opacity, stroke, strokeWidth, dash,
  *               textColor, fontSize, family, bold, italic, align, src }],
  *     edges: [{ id, from, to, fromSide, toSide, kind, startArrow, endArrow,
@@ -38,8 +40,8 @@
  * Text is measured with a canvas, so the library needs a browser.
  *
  * Import map:
- *   "@openlibsdev/font-forge"   font families for the page's "text and font" block (textFontData)
- *   "@openlibsdev/image-forge"  the named colors of the site's color picker (passed through), and
+ *   "font-forge"   font families for the page's "text and font" block (textFontData)
+ *   "image-forge"  the named colors of the site's color picker (passed through), and
  *                  encode() for GIF / TIFF / BMP (ImageMagick, loaded when first used)
  *   "jspdf"        only for PDF, loaded when it is first needed
  *
@@ -52,7 +54,7 @@
 import { textFontData } from "@openlibsdev/font-forge";
 import { listNamedColors, namedColorTexts, findNamedColor, encode as forgeEncode } from "@openlibsdev/image-forge";
 
-const APP = { name: "Diagram-Editor", version: "1.0.1", created: "2026-11-14" };
+const APP = { name: "Diagram-Editor", version: "1.1.0", created: "2026-11-14" };
 
 /* ===== shapes ===== */
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -335,6 +337,7 @@ const EDGE_DEFAULTS = Object.freeze({ fromSide: "auto", toSide: "auto", fromPin:
 const PAGE_DEFAULTS = Object.freeze({ background: "#ffffff", transparent: false, grid: true, snap: true, gridSize: 10, padding: 24, junctions: true });
 
 /* ===== the diagram ===== */
+const PAGE_IMAGE_FITS = ["cover", "contain", "stretch", "tile"];
 const num = (v, d, min, max) => { v = parseFloat(v); if (!isFinite(v)) v = d; if (min != null) v = Math.max(min, v); if (max != null) v = Math.min(max, v); return v; };
 const pick = (v, list, d) => (list.indexOf(v) >= 0 ? v : d);
 const color = (v, d) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : (v === "none" ? "none" : d));
@@ -383,6 +386,9 @@ function normalize(d) {
     const out = { version: 1, page: { background: color(p.background, PD.background), transparent: !!p.transparent, grid: p.grid == null ? PD.grid : !!p.grid,
         snap: p.snap == null ? PD.snap : !!p.snap, gridSize: num(p.gridSize, PD.gridSize, 2, 100), padding: num(p.padding, PD.padding, 0, 400),
         junctions: p.junctions == null ? PD.junctions : !!p.junctions, refStyle: p.refStyle === "gost" ? "gost" : "iec" }, nodes: [], edges: [] };
+    const im = p.image;
+    if (im && typeof im.src === "string" && im.src) out.page.image = { src: im.src, fit: PAGE_IMAGE_FITS.indexOf(im.fit) >= 0 ? im.fit : "cover",
+        opacity: num(im.opacity, 1, 0, 1), w: num(im.w, 0, 0, 100000), h: num(im.h, 0, 0, 100000) };
     const uid = (item, prefix) => { if (!item.id || seen[item.id]) item.id = newId(out, prefix, seen); seen[item.id] = true; return item; };
     (Array.isArray(d.nodes) ? d.nodes : []).slice(0, 2000).forEach((n) => out.nodes.push(uid(normalizeNode(n), "n")));
     const has = {}; out.nodes.forEach((n) => { has[n.id] = true; });
@@ -1078,6 +1084,8 @@ function exportBox(d, ids) {
     if (!ids) { const sb = decorationBox(d); if (sb) return Object.assign({}, sb); }
     let b = bounds(d, ids);
     d.nodes.forEach((n) => { if (!ids || ids.indexOf(n.id) >= 0) b = unionBox(b, visualBox(n)); });
+    const im = d.page.image;
+    if (!ids && im && im.w && im.h) { const k = Math.min(1, 1200 / Math.max(im.w, im.h)); b = unionBox(b, { x: 0, y: 0, w: im.w * k, h: im.h * k }); }   // the page's picture: its area at its own size (at most 1200 px)
     b = b || { x: 0, y: 0, w: 200, h: 120 }; const p = d.page.padding;
     return { x: Math.floor(b.x - p), y: Math.floor(b.y - p), w: Math.ceil(b.w + 2 * p), h: Math.ceil(b.h + 2 * p) };
 }
@@ -1103,6 +1111,35 @@ function primToSVG(p) {
 function onlyIds(prims, ids) { return ids ? prims.filter((p) => ids.indexOf(p.id) >= 0) : prims; }
 /* The primitives as SVG elements, without the <svg> around them (the page puts them into its own <svg>). */
 function markup(d, opts) { return primitives(d, opts).map(primToSVG).join(""); }
+/* The page's picture (page.image) as SVG elements filling the box; "" when there is none. id: the id of the tile pattern. */
+function pageImageMarkup(d, box, id) {
+    const im = d.page && d.page.image; if (!im) return "";
+    const op = im.opacity < 1 ? ` opacity="${im.opacity}"` : "", href = esc(im.src);
+    if (im.fit === "tile") {
+        const w = im.w || 200, h = im.h || 200; id = id || "dePageTile";
+        return `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="${box.x}" y="${box.y}" width="${w}" height="${h}"><image href="${href}" width="${w}" height="${h}"/></pattern></defs>` +
+            `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" fill="url(#${id})"${op}/>`;
+    }
+    const par = im.fit === "stretch" ? "none" : im.fit === "contain" ? "xMidYMid meet" : "xMidYMid slice";
+    return `<image href="${href}" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" preserveAspectRatio="${par}"${op}/>`;
+}
+/* The page's picture drawn on a canvas into the box (if loadImages has decoded it). */
+function drawPageImage(ctx, d, box) {
+    const im = d.page && d.page.image, pic = im && pictures.get(im.src); if (!pic || !pic.width) return;
+    ctx.save(); ctx.globalAlpha = im.opacity; ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+    const iw = pic.naturalWidth || pic.width, ih = pic.naturalHeight || pic.height;
+    if (im.fit === "tile") {
+        const w = im.w || 200, h = im.h || 200, c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); c.getContext("2d").drawImage(pic, 0, 0, c.width, c.height);
+        const pat = ctx.createPattern(c, "repeat"); pat.setTransform(new DOMMatrix([w / c.width, 0, 0, h / c.height, box.x, box.y]));
+        ctx.fillStyle = pat; ctx.fillRect(box.x, box.y, box.w, box.h);
+    } else if (im.fit === "stretch") ctx.drawImage(pic, box.x, box.y, box.w, box.h);
+    else {
+        const k = (im.fit === "contain" ? Math.min : Math.max)(box.w / iw, box.h / ih), w = iw * k, h = ih * k;
+        ctx.drawImage(pic, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
+    }
+    ctx.restore();
+}
 /* The diagram as an SVG document (a string). opts: ids (only these items), background (false: none even if the page
    has one), box (the area, default exportBox). */
 function toSVG(d, opts) {
@@ -1110,16 +1147,19 @@ function toSVG(d, opts) {
     const box = opts.box || exportBox(d, opts.ids);
     const bg = opts.background !== false && !d.page.transparent ? `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" fill="${d.page.background}"/>` : "";
     const size = box.mm ? `width="${box.mm[0]}mm" height="${box.mm[1]}mm"` : `width="${box.w}" height="${box.h}"`;   // a sheet: its paper size
-    return `<svg xmlns="http://www.w3.org/2000/svg" direction="ltr" ${size} viewBox="${box.x} ${box.y} ${box.w} ${box.h}">` + bg + onlyIds(primitives(d, opts), opts.ids).map(primToSVG).join("") + "</svg>";
+    const pic = opts.background !== false ? pageImageMarkup(d, box) : "";
+    return `<svg xmlns="http://www.w3.org/2000/svg" direction="ltr" ${size} viewBox="${box.x} ${box.y} ${box.w} ${box.h}">` + bg + pic + onlyIds(primitives(d, opts), opts.ids).map(primToSVG).join("") + "</svg>";
 }
 /* Pictures are decoded once and kept: a canvas can only draw a decoded picture. */
 const pictures = new Map();
 function loadImages(d) {
-    return Promise.all(d.nodes.filter((n) => n.type === "image" && n.src).map((n) => {
-        if (!pictures.has(n.src)) {
-            pictures.set(n.src, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = n.src; }));
+    const srcs = d.nodes.filter((n) => n.type === "image" && n.src).map((n) => n.src);
+    if (d.page && d.page.image) srcs.push(d.page.image.src);
+    return Promise.all(srcs.map((src) => {
+        if (!pictures.has(src)) {
+            pictures.set(src, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
         }
-        return pictures.get(n.src).then((im) => { if (im) pictures.set(n.src, im); return im; });
+        return Promise.resolve(pictures.get(src)).then((im) => { if (im) pictures.set(src, im); return im; });
     }));
 }
 function drawPrimitives(ctx, prims) {
@@ -1157,6 +1197,7 @@ function toCanvas(d, opts) {
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale); ctx.translate(-box.x, -box.y);
     if (opts.background !== false && !d.page.transparent) { ctx.fillStyle = d.page.background; ctx.fillRect(box.x, box.y, box.w, box.h); }
+    if (opts.background !== false) drawPageImage(ctx, d, box);
     drawPrimitives(ctx, onlyIds(primitives(d, opts), opts.ids));
     return canvas;
 }
@@ -1191,7 +1232,8 @@ function sheetPlan(box) {
      svg                      the vector drawing             json               the diagram itself
      pdf                      one page of the picture's size per diagram; opts.pages: several diagrams -> several pages
      pdfSheets                the diagram at its real size on as many A4 sheets as it needs, neighbours sharing 10 mm
-   opts: scale, ids (only these items), box. JPEG, GIF, BMP and PDF have no transparency: the page background (or white) is painted. */
+   opts: scale, ids (only these items), box; size (pdf): { width, height, fit } - every page that size (see sizedBox).
+   JPEG, GIF, BMP and PDF have no transparency: the page background (or white) is painted. */
 async function toBlob(d, format, opts) {
     opts = Object.assign({}, opts);
     if (!FORMATS[format]) throw new Error("diagram-editor: unknown format " + format);
@@ -1216,11 +1258,29 @@ async function toBlob(d, format, opts) {
     let pdf = null;
     list.forEach((x, i) => {
         const box = (i === 0 && opts.box) || exportBox(x, i === 0 ? opts.ids : null), pt = 72 / 25.4;
-        const w = box.mm ? box.mm[0] * pt : box.w * 0.75, h = box.mm ? box.mm[1] * pt : box.h * 0.75, o = w >= h ? "landscape" : "portrait";      // CSS px -> pt; a sheet: its paper size
+        let w = box.mm ? box.mm[0] * pt : box.w * 0.75, h = box.mm ? box.mm[1] * pt : box.h * 0.75;      // CSS px -> pt; a sheet: its paper size
+        let draw = Object.assign({}, opts, i ? { ids: null, box: null } : null);
+        if (opts.size) { const f = sizedBox(box, opts.size); w = f.w * 0.75; h = f.h * 0.75; draw = Object.assign(draw, { box: f.box, scale: f.scale }); }
+        const o = w >= h ? "landscape" : "portrait";
         if (!pdf) pdf = new jsPDF({ orientation: o, unit: "pt", format: [w, h] }); else pdf.addPage([w, h], o);
-        pdf.addImage(toCanvas(x, Object.assign({}, opts, i ? { ids: null, box: null } : null)).toDataURL("image/png"), "PNG", 0, 0, w, h);
+        pdf.addImage(toCanvas(x, draw).toDataURL("image/png"), "PNG", 0, 0, w, h);
     });
     return pdf.output("blob");
+}
+/* A page of the size asked for, opts.size = { width, height (CSS px), fit }: the part of the diagram drawn on it and the
+   page itself. fit "contain": the whole diagram, the page background around it; "cover": the page filled, what sticks out
+   cut off evenly; "fill": the diagram stretched to the page; "inside" (the default): the diagram's proportions, at most
+   that size. Drawn at twice the page's pixels (at most 8000 px a side). */
+function sizedBox(box, size) {
+    const W = Math.max(1, +size.width || box.w), H = Math.max(1, +size.height || box.h), fit = size.fit || "inside";
+    const sx = W / box.w, sy = H / box.h, k = Math.min(2, 8000 / Math.max(W, H));
+    if (fit === "fill") return { w: W, h: H, box: box, scale: Math.max(sx, sy) * k };
+    if (fit === "contain" || fit === "cover") {
+        const s = fit === "contain" ? Math.min(sx, sy) : Math.max(sx, sy), bw = W / s, bh = H / s;
+        return { w: W, h: H, box: { x: box.x + (box.w - bw) / 2, y: box.y + (box.h - bh) / 2, w: bw, h: bh }, scale: s * k };
+    }
+    const s = Math.min(sx, sy);
+    return { w: Math.max(1, Math.round(box.w * s)), h: Math.max(1, Math.round(box.h * s)), box: box, scale: s * k };
 }
 
 /* ===== project: several diagrams (pages) ===== */
@@ -1245,7 +1305,7 @@ function createProject() { return normalizeProject({}); }
 /* What "Save project" writes: a project, or one diagram wrapped as a one-page project. */
 function serialize(x) {
     const p = normalizeProject(x && x.pages ? x : { diagram: x });
-    return Object.assign({ app: "@openlibsdev/diagram-editor", version: APP.version, current: p.current, pages: p.pages }, p.extra ? { extra: p.extra } : null);
+    return Object.assign({ app: "diagram-editor", version: APP.version, current: p.current, pages: p.pages }, p.extra ? { extra: p.extra } : null);
 }
 /* A project from a file (text or object); a file of the first version (one diagram) is taken too. */
 function parse(data) {
@@ -1407,7 +1467,7 @@ const DiagramEditor = {
     createDiagram, normalize, clone, find, findNode, findEdge, snap, addNode, addEdge, remove, duplicate, extract, insert,
     group, ungroup, withGroups, contents, withContents, rotate,
     anchor, route, nodeAt, edgeAt, itemsInRect, bounds, move, align, distribute, order, layoutTree,
-    wrapText, textBox, visualBox, cssFont, primitives, markup, exportBox, sheetPlan, toSVG, toCanvas, toBlob, drawPrimitives, loadFonts, loadImages,
+    wrapText, textBox, visualBox, cssFont, primitives, markup, exportBox, pageImageMarkup, sheetPlan, toSVG, toCanvas, toBlob, drawPrimitives, loadFonts, loadImages,
     createProject, normalizeProject, serialize, parse, template, pins, nearestPin, scalePath, labelPlace, DOTS, moveSegment, addBend, removeBend, resetBends, junctions, wirePoint, orthoThrough, splitWire, labelText, edgeEnds, distToSegment, setCornerJoins, setRefText, setProjectHook, registerShape, electricShape, setDecorations, decorationBox,
     textFontData, listNamedColors, namedColorTexts, findNamedColor
 };
@@ -1416,7 +1476,7 @@ export {
     createDiagram, normalize, clone, find, findNode, findEdge, snap, addNode, addEdge, remove, duplicate, extract, insert,
     group, ungroup, withGroups, contents, withContents, rotate,
     anchor, route, nodeAt, edgeAt, itemsInRect, bounds, move, align, distribute, order, layoutTree,
-    wrapText, textBox, visualBox, cssFont, primitives, markup, exportBox, sheetPlan, toSVG, toCanvas, toBlob, drawPrimitives, loadFonts, loadImages,
+    wrapText, textBox, visualBox, cssFont, primitives, markup, exportBox, pageImageMarkup, sheetPlan, toSVG, toCanvas, toBlob, drawPrimitives, loadFonts, loadImages,
     createProject, normalizeProject, serialize, parse, template, pins, nearestPin, scalePath, labelPlace, DOTS, moveSegment, addBend, removeBend, resetBends, junctions, wirePoint, orthoThrough, splitWire, labelText, edgeEnds, distToSegment, setCornerJoins, setRefText, setProjectHook, registerShape, electricShape, setDecorations, decorationBox,
     textFontData, listNamedColors, namedColorTexts, findNamedColor
 };

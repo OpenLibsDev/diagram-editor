@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primeros pasos",
+   "Los ajustes están a la izquierda y el área de dibujo a la derecha (en un teléfono, el área de dibujo queda arriba). Haz clic en una forma de la tarjeta «Formas»: aparece en el centro de la vista. O elige un diagrama ya hecho en «Plantillas y disposición» y cámbialo. Todo se dibuja en tu dispositivo; no se sube nada."
+  ],
+  [
+   "Formas y texto",
+   "Arrastra una forma para moverla y arrastra los cuadraditos de su marco para cambiar su tamaño. Haz doble clic en una forma para escribir su texto en el sitio: Ctrl+Intro conserva el texto, Esc descarta el cambio. El mismo texto, la fuente, su tamaño, la negrita y la cursiva están en la tarjeta «Texto y fuente», junto con el color del texto y la alineación. El texto largo se ajusta dentro de la forma."
+  ],
+  [
+   "Conectores",
+   "Selecciona una forma: aparecen cuatro puntos redondos en sus lados. Arrastra desde un punto hasta otra forma y se dibuja un conector; queda unido y sigue a ambas formas cuando las mueves. Suéltalo en un espacio vacío para dejar un extremo libre y arrastra ese extremo a una forma más tarde. En un teléfono usa la herramienta «Conectar»: toca la primera forma y luego la segunda. En la tarjeta «Estilo» elige el tipo de conector (recto, en ángulos rectos, curvo), las flechas de sus extremos y el estilo de línea; un conector puede llevar una etiqueta. Codos: un conector seleccionado muestra un pequeño tirador en cada tramo; arrástralo para mover el tramo (la línea sigue en ángulos rectos y sus extremos siguen unidos). Doble clic en la línea añade un codo (un cuadrado que puedes arrastrar), doble clic en el cuadrado lo quita, y «Restablecer codos» en la tarjeta «Estilo» vuelve a trazar la línea automáticamente."
+  ],
+  [
+   "Selección y organización",
+   "Un clic selecciona un elemento, Mayús+clic lo añade a la selección, arrastrar en un espacio vacío selecciona todo lo que queda dentro del marco, Ctrl+A selecciona todo. La tarjeta «Organizar» alinea las formas seleccionadas, iguala los espacios entre ellas, cambia cuál está delante, duplica y elimina. Las flechas del teclado mueven la selección un paso de cuadrícula (un píxel con Mayús); Ctrl+C, Ctrl+V y Ctrl+D copian, pegan y duplican; Supr elimina."
+  ],
+  [
+   "Plantillas, disposición y página",
+   "Una plantilla sustituye el diagrama actual por un diagrama de flujo, un organigrama, un mapa mental o un proceso; «Deshacer» recupera el anterior. «De arriba abajo» y «De izquierda a derecha» colocan las formas conectadas en árbol. En la tarjeta «Página» define el fondo o hazlo transparente, muestra la cuadrícula, activa o desactiva el ajuste a la cuadrícula y elige el margen alrededor del diagrama en la imagen exportada."
+  ],
+  [
+   "Vista, exportación y proyecto",
+   "Amplía con los botones situados sobre el área de dibujo o con Ctrl + rueda del ratón; «Ajustar el diagrama» lo muestra todo y la herramienta «Mover la vista» (o Espacio + arrastrar) desplaza la vista. «Exportar» guarda el diagrama como PNG, JPEG, WebP, SVG o PDF, de 1× a 4×, entero o solo lo seleccionado. «Guardar proyecto» crea un archivo .json que puedes cargar después con «Importar». Tu trabajo también se guarda automáticamente en el navegador: «Importar» → «Restaurar el trabajo no guardado». «Deshacer» y «Rehacer» (Ctrl+Z, Ctrl+Y) sirven para cualquier cambio; el «Registro» muestra lo que se ha hecho."
+  ],
+  [
+   "Conjuntos de símbolos, imágenes y páginas",
+   "Encima de las formas elige un conjunto de símbolos: general, diagrama de flujo, UML, ER, BPMN o red. Los extremos de conector para UML y ER (herencia, agregación, pata de gallo) están en la tarjeta «Estilo». Un marco o un pool es un contenedor: arrástralo por su título y todo lo que hay dentro se mueve con él. «Añadir una imagen» inserta un archivo PNG, JPEG, WebP, GIF o SVG en el diagrama; se guarda dentro del proyecto. En la tarjeta «Organizar» gira una forma 90° y agrupa formas (Ctrl+G) para seleccionarlas juntas. Debajo del área de dibujo están las páginas del proyecto: añade una página, ponle nombre, elimínala. La exportación ofrece además GIF, TIFF y BMP, un PDF con todas las páginas, un PDF dividido en hojas A4 a tamaño real para diagramas grandes, y la impresión."
+  ],
+  [
+   "Imagen bajo el diagrama",
+   "En la tarjeta «Fondo» elija «Imagen» y un archivo, o envíe una imagen aquí desde otra aplicación y marque «Dónde ponerlo: Fondo». La imagen queda bajo el dibujo, sobre el color de la página, y llena el área que se guarda; una página vacía toma el tamaño de la imagen. Se guarda en PNG, SVG, PDF y en el proyecto."
+  ]
+ ]
+}

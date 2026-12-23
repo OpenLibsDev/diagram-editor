@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Per iniziare",
+   "Le impostazioni sono a sinistra, l’area di disegno a destra (sul telefono l’area di disegno è in alto). Fai clic su una forma nella scheda «Forme»: compare al centro della vista. Oppure scegli un diagramma pronto in «Modelli e disposizione» e modificalo. Tutto viene disegnato sul tuo dispositivo; non viene caricato nulla."
+  ],
+  [
+   "Forme e testo",
+   "Trascina una forma per spostarla e trascina i quadratini della cornice per ridimensionarla. Fai doppio clic su una forma per scrivere il testo direttamente sul posto: Ctrl+Invio conserva il testo, Esc annulla la modifica. Lo stesso testo, il font, la dimensione, il grassetto e il corsivo sono nella scheda «Testo e carattere», insieme al colore del testo e all’allineamento. Il testo lungo va a capo dentro la forma."
+  ],
+  [
+   "Connettori",
+   "Seleziona una forma: sui suoi lati compaiono quattro punti rotondi. Trascina da un punto a un’altra forma e viene tracciato un connettore; resta agganciato e segue entrambe le forme quando le sposti. Rilascialo nel vuoto per lasciare un’estremità libera e trascinala su una forma in seguito. Sul telefono usa lo strumento «Collega»: tocca la prima forma, poi la seconda. Nella scheda «Stile» scegli il tipo di connettore (dritto, ad angoli retti, curvo), le frecce alle estremità e lo stile della linea; un connettore può avere un’etichetta. Piegature: un connettore selezionato mostra una piccola maniglia su ogni tratto; trascinala per spostare il tratto (la linea resta ad angoli retti e le estremità restano agganciate). Un doppio clic sulla linea aggiunge una piegatura (un quadratino da trascinare), un doppio clic sul quadratino la rimuove, e «Azzera le pieghe» nella scheda «Stile» riporta il tracciato automatico."
+  ],
+  [
+   "Selezione e disposizione",
+   "Un clic seleziona un elemento, Maiusc+clic lo aggiunge alla selezione, trascinando nel vuoto si seleziona tutto ciò che sta nel riquadro, Ctrl+A seleziona tutto. La scheda «Disponi» allinea le forme selezionate, rende uguali gli spazi tra loro, cambia quale sta davanti, duplica ed elimina. I tasti freccia spostano la selezione di un passo di griglia (di un pixel con Maiusc); Ctrl+C, Ctrl+V e Ctrl+D copiano, incollano e duplicano; Canc elimina."
+  ],
+  [
+   "Modelli, disposizione e pagina",
+   "Un modello sostituisce il diagramma attuale con un diagramma di flusso, un organigramma, una mappa mentale o un processo; «Annulla» ripristina il precedente. «Dall’alto in basso» e «Da sinistra a destra» dispongono ad albero le forme collegate. Nella scheda «Pagina» imposta lo sfondo o rendilo trasparente, mostra la griglia, attiva o disattiva l’aggancio alla griglia e scegli il margine attorno al diagramma nell’immagine esportata."
+  ],
+  [
+   "Vista, esportazione e progetto",
+   "Ingrandisci con i pulsanti sopra l’area di disegno o con Ctrl + rotellina; «Adatta il diagramma» mostra tutto, lo strumento «Sposta la vista» (o Spazio + trascinamento) sposta la vista. «Esporta» salva il diagramma in PNG, JPEG, WebP, SVG o PDF, da 1× a 4×, intero o solo la selezione. «Salva progetto» crea un file .json da ricaricare in seguito con «Importa». Il lavoro viene anche salvato automaticamente nel browser: «Importa» → «Ripristina il lavoro non salvato». «Annulla» e «Ripeti» (Ctrl+Z, Ctrl+Y) valgono per ogni modifica; il «Registro» elenca ciò che è stato fatto."
+  ],
+  [
+   "Set di simboli, immagini e pagine",
+   "Sopra le forme scegli un set di simboli: generale, diagramma di flusso, UML, ER, BPMN o rete. Le estremità dei connettori per UML ed ER (ereditarietà, aggregazione, zampa di gallina) sono nella scheda «Stile». Una cornice o un pool è un contenitore: trascinalo dal titolo e tutto ciò che contiene si sposta con lui. «Aggiungi un’immagine» inserisce nel diagramma un file PNG, JPEG, WebP, GIF o SVG; resta salvato nel progetto. Nella scheda «Disponi» ruota una forma di 90° e raggruppa le forme (Ctrl+G) per selezionarle insieme. Sotto l’area di disegno ci sono le pagine del progetto: aggiungi una pagina, dalle un nome, eliminala. L’esportazione offre anche GIF, TIFF e BMP, un PDF con tutte le pagine, un PDF suddiviso in fogli A4 a grandezza reale per i diagrammi grandi, e la stampa."
+  ],
+  [
+   "Immagine sotto il diagramma",
+   "Nella scheda «Sfondo» scegliete «Immagine» e un file, oppure inviate qui un’immagine da un’altra app e spuntate «Dove inserirlo: Sfondo». L’immagine sta sotto il disegno, sopra il colore della pagina, e riempie l’area salvata; una pagina vuota prende la dimensione dell’immagine. Viene salvata in PNG, SVG, PDF e nel progetto."
+  ]
+ ]
+}

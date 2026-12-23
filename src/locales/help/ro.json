@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primii pași",
+   "Setările sunt în stânga, zona de desen în dreapta (pe telefon zona de desen este sus). Fă clic pe o formă din cardul „Forme”: apare în mijlocul vederii. Sau alege o diagramă gata făcută din „Șabloane și aranjare” și modific-o. Totul se desenează pe dispozitivul tău; nimic nu este încărcat."
+  ],
+  [
+   "Forme și text",
+   "Trage o formă ca să o muți și trage de pătrățelele de pe chenar ca să-i schimbi dimensiunea. Fă dublu clic pe o formă ca să scrii textul chiar pe loc: Ctrl+Enter păstrează textul, Esc renunță la modificare. Același text, fontul, dimensiunea, aldinul și cursivul se află în cardul „Text și font”, împreună cu culoarea textului și alinierea. Textul lung se împarte pe rânduri în interiorul formei."
+  ],
+  [
+   "Conectori",
+   "Selectează o formă: pe laturile ei apar patru puncte rotunde. Trage de la un punct la altă formă și se desenează un conector; rămâne atașat și urmează ambele forme când le muți. Dă-i drumul într-un loc gol ca să lași un capăt liber și trage capătul pe o formă mai târziu. Pe telefon folosește instrumentul „Conectează”: atinge prima formă, apoi a doua. În cardul „Stil” alege tipul conectorului (drept, în unghiuri drepte, curbat), săgețile de la capete și stilul liniei; un conector poate avea o etichetă. Frângeri: un conector selectat arată un mâner mic pe fiecare segment; trage-l ca să muți segmentul (linia rămâne în unghiuri drepte, capetele rămân prinse). Dublu clic pe linie adaugă o frângere (un pătrat pe care îl poți trage), dublu clic pe pătrat o șterge, iar „Resetează frângerile” din cardul „Stil” retrasează linia automat."
+  ],
+  [
+   "Selectare și aranjare",
+   "Un clic selectează un element, Shift+clic îl adaugă la selecție, tragerea într-un loc gol selectează tot ce se află în chenar, Ctrl+A selectează tot. Cardul „Aranjare” aliniază formele selectate, egalizează spațiile dintre ele, schimbă ordinea de suprapunere, duplică și șterge. Tastele săgeți mută selecția cu un pas de grilă (cu Shift cu un pixel); Ctrl+C, Ctrl+V și Ctrl+D copiază, lipesc și duplică; Delete șterge."
+  ],
+  [
+   "Șabloane, aranjare și pagină",
+   "Un șablon înlocuiește diagrama curentă cu o schemă logică, o organigramă, o hartă mentală sau un proces; „Anulează” o readuce pe cea anterioară. „De sus în jos” și „De la stânga la dreapta” aranjează formele conectate ca arbore. În cardul „Pagină” setează fundalul sau fă-l transparent, afișează grila, pornește sau oprește fixarea la grilă și alege marginea din jurul diagramei în imaginea exportată."
+  ],
+  [
+   "Vedere, export și proiect",
+   "Mărește cu butoanele de deasupra zonei de desen sau cu Ctrl + rotița mouse-ului; „Încadrează diagrama” arată totul, instrumentul „Mută vederea” (sau Spațiu + tragere) deplasează vederea. „Exportă” salvează diagrama ca PNG, JPEG, WebP, SVG sau PDF, la 1× până la 4×, întreagă sau doar selecția. „Salvează proiectul” creează un fișier .json pe care îl poți încărca mai târziu cu „Importă”. Munca este salvată și automat în browser: „Importă” → „Restaurează lucrul nesalvat”. „Anulează” și „Refă” (Ctrl+Z, Ctrl+Y) funcționează pentru orice modificare; „Jurnal” arată ce s-a făcut."
+  ],
+  [
+   "Seturi de simboluri, imagini și pagini",
+   "Deasupra formelor alege un set de simboluri: general, schemă logică, UML, ER, BPMN sau rețea. Capetele de conector pentru UML și ER (moștenire, agregare, laba gâștei) sunt în cardul „Stil”. Un cadru sau un pool este un container: trage-l de titlu și tot ce se află în el se mută odată cu el. „Adaugă o imagine” inserează în diagramă un fișier PNG, JPEG, WebP, GIF sau SVG; acesta este păstrat în proiect. În cardul „Aranjare” rotește o formă cu 90° și grupează forme (Ctrl+G) ca să fie selectate împreună. Sub zona de desen se află paginile proiectului: adaugă o pagină, dă-i un nume, șterge-o. Exportul oferă și GIF, TIFF și BMP, un PDF cu toate paginile, un PDF împărțit pe foi A4 la dimensiune reală pentru diagramele mari și tipărirea."
+  ],
+  [
+   "Imagine sub diagramă",
+   "În cardul „Fundal” alegeți „Imagine” și un fișier sau trimiteți aici o imagine din altă aplicație și bifați „Unde se pune: Fundal”. Imaginea stă sub desen, peste culoarea paginii, și umple zona salvată; o pagină goală primește mărimea imaginii. Se salvează în PNG, SVG, PDF și în proiect."
+  ]
+ ]
+}

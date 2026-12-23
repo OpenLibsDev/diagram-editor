@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Getting started",
+   "The settings are on the left, the drawing area on the right (on a phone the drawing area is on top). Click a shape in the Shapes card: it appears in the middle of the view. Or pick a ready diagram in “Templates and layout” and change it. Everything is drawn on your device; nothing is uploaded."
+  ],
+  [
+   "Shapes and text",
+   "Drag a shape to move it and drag the small squares on its frame to resize it. Double-click a shape to type its text right in place: Ctrl+Enter keeps the text, Esc drops the change. The same text, the font, its size, bold and italic are in the Text and font card; the text color and alignment are there too. Long text wraps inside the shape."
+  ],
+  [
+   "Connectors",
+   "Select a shape: four round points appear at its sides. Drag from a point to another shape and a connector is drawn; it stays attached and follows both shapes when you move them. Drop it on empty space to leave a free end, and drag the end onto a shape later. On a phone use the Connect tool: tap the first shape, then the second. In the Style card choose the connector kind (straight, right angles, curved), the arrows at its ends and the line style; a connector can have a label. Bends: a selected connector shows a small handle on each segment; drag it to move the segment (the line stays at right angles and its ends stay attached). Double-click the line to add a bend (a square you can drag), double-click a square to remove it, and “Reset bends” in the Style card lays the line out automatically again."
+  ],
+  [
+   "Selecting and arranging",
+   "Click selects one item, Shift+click adds to the selection, dragging on empty space selects everything inside the frame, Ctrl+A selects all. The Arrange card aligns the selected shapes, makes the gaps between them equal, changes which shape is in front, duplicates and deletes. Arrow keys move the selection by one grid step (with Shift by one pixel); Ctrl+C, Ctrl+V and Ctrl+D copy, paste and duplicate; Delete removes."
+  ],
+  [
+   "Templates, layout and the page",
+   "A template replaces the current diagram with a flowchart, an org chart, a mind map or a process; Undo brings the previous one back. “Top to bottom” and “Left to right” arrange the connected shapes as a tree. In the Page card set the background or make it transparent, show the grid, turn snapping to the grid on or off and choose the margin around the diagram in the exported picture."
+  ],
+  [
+   "View, export and project",
+   "Zoom with the buttons above the drawing area or with Ctrl + mouse wheel; “Fit the diagram” shows everything, the Move view tool (or Space + drag) shifts the view. Export saves the diagram as PNG, JPEG, WebP, SVG or PDF, at 1× to 4× size, whole or only the selected items. “Save project” keeps a .json file you can load later with Import. Your work is also saved in the browser automatically: Import → “Restore unsaved work”. Undo and Redo (Ctrl+Z, Ctrl+Y) work for every change; the Journal lists what was done."
+  ],
+  [
+   "Symbol sets, pictures and pages",
+   "Above the shapes choose a symbol set: general, flowchart, UML, ER, BPMN or network. The connector ends for UML and ER (inheritance, aggregation, crow’s foot) are in the Style card. A frame or a pool is a container: drag it by its title and everything inside moves with it. “Add a picture” puts a PNG, JPEG, WebP, GIF or SVG file into the diagram; it is kept inside the project. In the Arrange card turn a shape by 90° and group shapes (Ctrl+G) so that they are selected together. Under the drawing area are the pages of the project: add a page, name it, delete it. Export also offers GIF, TIFF and BMP, one PDF with all pages, a PDF cut into A4 sheets at real size for large diagrams, and printing."
+  ],
+  [
+   "Picture under the diagram",
+   "In the “Background” card choose “Picture” and pick a file, or send a picture here from another app and tick “Where to put it: Background”. The picture lies under the drawing, over the page color, and fills the area that is saved; an empty page takes the size of the picture. It is saved in PNG, SVG, PDF and the project."
+  ]
+ ]
+}

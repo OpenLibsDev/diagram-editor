@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Premiers pas",
+   "Les réglages sont à gauche, la zone de dessin à droite (sur un téléphone, la zone de dessin est en haut). Cliquez sur une forme dans la carte «Formes» : elle apparaît au milieu de la vue. Ou choisissez un diagramme tout prêt dans «Modèles et disposition» et modifiez-le. Tout est dessiné sur votre appareil ; rien n’est envoyé."
+  ],
+  [
+   "Formes et texte",
+   "Faites glisser une forme pour la déplacer et tirez les petits carrés de son cadre pour la redimensionner. Double-cliquez sur une forme pour saisir son texte sur place : Ctrl+Entrée conserve le texte, Échap annule la modification. Le même texte, la police, sa taille, le gras et l’italique se trouvent dans la carte «Texte et police», avec la couleur du texte et l’alignement. Un texte long passe à la ligne à l’intérieur de la forme."
+  ],
+  [
+   "Connecteurs",
+   "Sélectionnez une forme : quatre points ronds apparaissent sur ses côtés. Faites glisser depuis un point jusqu’à une autre forme et un connecteur est tracé ; il reste attaché et suit les deux formes quand vous les déplacez. Lâchez-le dans le vide pour laisser une extrémité libre, puis faites glisser cette extrémité sur une forme plus tard. Sur un téléphone, utilisez l’outil «Relier» : touchez la première forme, puis la seconde. Dans la carte « Style », choisissez le type de connecteur (droit, à angles droits, courbe), les flèches à ses extrémités et le style de trait ; un connecteur peut porter une étiquette. Coudes : un connecteur sélectionné montre une petite poignée sur chaque segment ; faites-la glisser pour déplacer le segment (la ligne reste à angles droits et ses extrémités restent attachées). Un double-clic sur la ligne ajoute un coude (un carré que vous pouvez déplacer), un double-clic sur le carré le supprime, et «Réinitialiser les coudes» dans la carte « Style » retrace la ligne automatiquement."
+  ],
+  [
+   "Sélection et disposition",
+   "Un clic sélectionne un élément, Maj+clic l’ajoute à la sélection, un glissement dans le vide sélectionne tout ce qui est dans le cadre, Ctrl+A sélectionne tout. La carte «Disposer» aligne les formes sélectionnées, égalise les espaces entre elles, change l’ordre d’empilement, duplique et supprime. Les flèches du clavier déplacent la sélection d’un pas de grille (d’un pixel avec Maj) ; Ctrl+C, Ctrl+V et Ctrl+D copient, collent et dupliquent ; Suppr supprime."
+  ],
+  [
+   "Modèles, disposition et page",
+   "Un modèle remplace le diagramme actuel par un logigramme, un organigramme, une carte mentale ou un processus ; «Annuler» rétablit le précédent. «De haut en bas» et «De gauche à droite» disposent les formes reliées en arbre. Dans la carte « Page », définissez le fond ou rendez-le transparent, affichez la grille, activez ou non le magnétisme de la grille et choisissez la marge autour du diagramme dans l’image exportée."
+  ],
+  [
+   "Vue, export et projet",
+   "Zoomez avec les boutons au-dessus de la zone de dessin ou avec Ctrl + molette ; «Ajuster le diagramme» montre tout, l’outil «Déplacer la vue» (ou Espace + glisser) déplace la vue. «Exporter» enregistre le diagramme en PNG, JPEG, WebP, SVG ou PDF, de 1× à 4×, en entier ou seulement la sélection. «Enregistrer le projet» crée un fichier .json que vous pourrez recharger avec «Importer». Votre travail est aussi enregistré automatiquement dans le navigateur : «Importer» → «Restaurer le travail non enregistré». «Annuler» et «Rétablir» (Ctrl+Z, Ctrl+Y) valent pour chaque modification ; le « Journal » liste ce qui a été fait."
+  ],
+  [
+   "Jeux de symboles, images et pages",
+   "Au-dessus des formes, choisissez un jeu de symboles : général, logigramme, UML, ER, BPMN ou réseau. Les extrémités de connecteur pour UML et ER (héritage, agrégation, patte d’oie) se trouvent dans la carte « Style ». Un cadre ou un pool est un conteneur : faites-le glisser par son titre et tout ce qu’il contient le suit. «Ajouter une image» insère un fichier PNG, JPEG, WebP, GIF ou SVG dans le diagramme ; il est conservé dans le projet. Dans la carte «Disposer», faites pivoter une forme de 90° et groupez des formes (Ctrl+G) pour les sélectionner ensemble. Sous la zone de dessin se trouvent les pages du projet : ajoutez une page, nommez-la, supprimez-la. L’export propose aussi GIF, TIFF et BMP, un PDF avec toutes les pages, un PDF découpé en feuilles A4 en taille réelle pour les grands diagrammes, et l’impression."
+  ],
+  [
+   "Image sous le diagramme",
+   "Dans la carte « Fond », choisissez « Image » puis un fichier, ou envoyez une image ici depuis une autre application et cochez « Où l’insérer : Arrière-plan ». L’image se place sous le dessin, sur la couleur de la page, et remplit la zone enregistrée ; une page vide prend la taille de l’image. Elle est enregistrée en PNG, SVG, PDF et dans le projet."
+  ]
+ ]
+}

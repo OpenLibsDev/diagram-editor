@@ -1,0 +1,251 @@
+<!--
+  diagram-editor_tpl.html — the template of the diagram editor: its blocks in App-Kit's frame
+  (app-kit/app-kit_tpl.html: the title bar, toolbar, heading, the "Settings" and "Result" cards, the windows).
+  diagram-editor_ui.js puts it into the page; on the site the server renders the same markup (_inc/tpl.php).
+  Texts: data-i18n keys of locales/<lang>.json. A block of the same name in the page (diagram-editor.html) replaces the block here.
+  Lists the interface gives: {sets} the shape sets, {dashes} {kinds} {arrows} {dots} the line styles, {aligns} text
+  alignments, {templates} the ready diagrams. The schematic editor's template builds on this one (data-extends): the
+  pieces below (a shape of the palette, a page tab) are its pieces too.
+-->
+
+<template data-block="result">
+  <div class="d-flex flex-nowrap align-items-center gap-2 mb-2">
+    <div class="btn-group flex-fill flex-sm-grow-0" role="group" id="toolGroup">
+      <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0" data-tool="select" data-i18n-title="tool.select" title="Select"><i class="bi bi-cursor" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1" data-i18n="tool.select">Select</span></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0" data-tool="connect" data-i18n-title="tool.connect" title="Connect"><i class="bi bi-bezier2" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1" data-i18n="tool.connect">Connect</span></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0" data-tool="pan" data-i18n-title="tool.pan" title="Move view"><i class="bi bi-arrows-move" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1" data-i18n="tool.pan">Move view</span></button>
+    </div>
+    <div class="btn-group flex-fill flex-sm-grow-0 ms-auto" role="group">
+      <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0" id="zoomOut" data-i18n-title="zoom.out" title="Zoom out"><i class="bi bi-zoom-out" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0 de-num" id="zoomReset" data-i18n-title="zoom.reset" title="Actual size (100%)"><span id="zoomLabel">100%</span></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0" id="zoomIn" data-i18n-title="zoom.in" title="Zoom in"><i class="bi bi-zoom-in" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary px-1 px-sm-2 flex-fill flex-sm-grow-0" id="zoomFit" data-i18n-title="zoom.fit" title="Fit the diagram"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="de-stage border rounded position-relative overflow-hidden" id="stageWrap">
+    <svg id="stage" direction="ltr" class="d-block w-100 h-100" tabindex="0" role="application" data-i18n-title="stage.label" xmlns="http://www.w3.org/2000/svg" title="Drawing area">
+      <defs><pattern id="deGrid" patternUnits="userSpaceOnUse" width="50" height="50"></pattern></defs>
+      <rect id="stageBg"></rect><g id="stageImg"></g>
+      <rect id="stageGrid" fill="url(#deGrid)"></rect>
+      <g id="content"></g>
+      <g id="overlay"></g>
+    </svg>
+    <textarea id="inlineText" class="de-inline d-none" spellcheck="false" maxlength="2000"></textarea>
+    <div id="emptyHint" class="de-empty position-absolute top-50 start-50 translate-middle text-center text-secondary px-3">
+      <i class="bi bi-diagram-3 display-5" aria-hidden="true"></i>
+      <div class="fw-semibold mt-2" data-i18n="empty.title">The diagram is empty</div>
+      <div class="small" data-i18n="empty.text">Add a shape from the Shapes card or start with a template.</div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+    <div class="de-pages d-flex gap-1" id="pageTabs" role="group" data-i18n-title="page.list" title="Pages of the project"></div>
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="pageAdd" data-i18n-title="page.add" title="Add a page"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+    <div class="input-group input-group-sm w-auto ms-auto">
+      <input type="text" class="form-control" id="pageName" maxlength="60" data-i18n-title="page.name" title="Name of the page">
+      <button type="button" class="btn btn-outline-danger" id="pageDelete" data-i18n-title="page.delete" title="Delete the page"><i class="bi bi-trash" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="d-flex flex-wrap justify-content-between gap-2 small text-secondary mt-2">
+    <span id="stageInfo" class="de-num"></span>
+    <span data-i18n="hint.keys">Double-click: edit text · Delete: remove · Ctrl + wheel: zoom</span>
+  </div>
+  <div id="deStatus" class="alert py-2 px-3 small mt-3 mb-0 d-none" role="status" data-ol-states="info: alert-info; success: alert-success; warning: alert-warning; danger: alert-danger; off: d-none"></div>
+
+</template>
+
+<template data-block="settings">
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-bounding-box-circles" aria-hidden="true"></i><span data-i18n="cardShapes">Shapes</span></summary>
+    <div class="ol-sec-body">
+      <label class="form-label small mb-1" for="shapeSet" data-i18n="lbl.shapeSet">Symbol set</label>
+      <select id="shapeSet" class="form-select form-select-sm mb-2"><option>{sets}</option></select>
+      <div class="row row-cols-3 row-cols-sm-4 row-cols-lg-3 g-2" id="shapeGrid"></div>
+      <div class="form-text mb-2" data-i18n="hint.shapes">Click a symbol to add it to the middle of the view. A picture can also be dropped onto the drawing area.</div>
+      <button type="button" class="btn btn-sm btn-outline-secondary w-100" id="imageBtn"><i class="bi bi-image me-1" aria-hidden="true"></i><span data-i18n="btn.picture">Add a picture</span></button>
+      <input type="file" id="imageInput" accept="image/*,.heic,.heif,.avif,.jxl,.tif,.tiff,.psd,.xcf,.ico,.cur,.bmp,.dds,.exr,.hdr,.tga,.pcx,.ppm,.pgm,.pbm,.pnm,.jp2,.j2k,.dng,.cr2,.cr3,.nef,.arw,.orf,.rw2,.raf,.svg" class="d-none">
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-palette" aria-hidden="true"></i><span data-i18n="cardStyle">Style</span></summary>
+    <div class="ol-sec-body">
+      <div class="small text-secondary" id="styleHint" data-i18n="hint.select">Select a shape or a connector to change its look.</div>
+      <div class="row g-2">
+          <div class="col-12 col-sm-6" data-for="node">
+            <label class="form-label small mb-1" for="fill" data-i18n="lbl.fill">Fill</label>
+            <input id="fill" data-key="fill" type="color" class="form-control form-control-color">
+          </div>
+          <div class="col-12 col-sm-6" data-for="any">
+            <label class="form-label small mb-1" for="stroke" data-i18n="lbl.stroke">Line color</label>
+            <input id="stroke" data-key="stroke" type="color" class="form-control form-control-color">
+          </div>
+          <div class="col-12" data-for="node">
+            <label class="form-label small mb-1 d-flex justify-content-between" for="opacity"><span data-i18n="lbl.opacity">Fill opacity</span><output id="opacityOut" class="de-num"></output></label>
+            <input type="range" id="opacity" data-key="opacity" class="form-range" min="0.05" max="1" step="0.05">
+          </div>
+          <div class="col-12" data-for="any">
+            <label class="form-label small mb-1 d-flex justify-content-between" for="strokeWidth"><span data-i18n="lbl.strokeWidth">Line width</span><output id="strokeWidthOut" class="de-num"></output></label>
+            <input type="range" id="strokeWidth" data-key="strokeWidth" class="form-range" min="0" max="10" step="0.5">
+          </div>
+          <div class="col-12 col-sm-6" data-for="any">
+            <label class="form-label small mb-1" for="dash" data-i18n="lbl.dash">Line style</label>
+            <select id="dash" data-key="dash" class="form-select form-select-sm"><option>{dashes}</option></select>
+          </div>
+          <div class="col-12 col-sm-6" data-for="edge">
+            <label class="form-label small mb-1" for="kind" data-i18n="lbl.kind">Connector</label>
+            <select id="kind" data-key="kind" class="form-select form-select-sm"><option>{kinds}</option></select>
+          </div>
+          <div class="col-12 col-sm-6" data-for="edge">
+            <label class="form-label small mb-1" for="startArrow" data-i18n="lbl.startArrow">Start</label>
+            <select id="startArrow" data-key="startArrow" class="form-select form-select-sm"><option>{arrows}</option></select>
+          </div>
+          <div class="col-12 col-sm-6" data-for="edge">
+            <label class="form-label small mb-1" for="endArrow" data-i18n="lbl.endArrow">End</label>
+            <select id="endArrow" data-key="endArrow" class="form-select form-select-sm"><option>{arrows}</option></select>
+          </div>
+          <div class="col-12 col-sm-6" data-for="edge">
+            <label class="form-label small mb-1" for="dots" data-i18n="lbl.dots">Junction dots at the ends</label>
+            <select id="dots" data-key="dots" class="form-select form-select-sm"><option>{dots}</option></select>
+          </div>
+          <div class="col-12 col-sm-6 d-flex align-items-end" data-for="edge">
+            <button type="button" class="btn btn-sm btn-outline-secondary w-100" data-act="resetBends"><i class="bi bi-bezier me-1" aria-hidden="true"></i><span data-i18n="btn.resetBends">Reset bends</span></button>
+          </div>
+          <div class="col-12 small text-secondary" data-for="edge" data-i18n="hint.bends">Drag a segment or a square to bend the line; double-click the line to add a bend, double-click a square to remove it.</div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-fonts" aria-hidden="true"></i><span data-i18n="cardText">Text and font</span></summary>
+    <div class="ol-sec-body">
+
+      <div id="deTextFont"></div>
+      <div id="textExtra" class="d-none">
+        <div class="row g-2">
+          <div class="col-12 col-sm-6">
+            <label class="form-label small mb-1" for="textColor" data-i18n="lbl.textColor">Text color</label>
+            <input id="textColor" data-key="textColor" type="color" class="form-control form-control-color">
+          </div>
+          <div class="col-12 col-sm-6" data-for="node">
+            <label class="form-label small mb-1" for="align" data-i18n="lbl.align">Text align</label>
+            <select id="align" data-key="align" class="form-select form-select-sm"><option>{aligns}</option></select>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-layers" aria-hidden="true"></i><span data-i18n="cardArrange">Arrange</span></summary>
+    <div class="ol-sec-body">
+      <div class="small text-secondary mb-1" data-i18n="lbl.alignItems">Align and distribute</div>
+      <div class="d-flex flex-wrap gap-1 mb-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="align-left" data-i18n-title="act.align-left" title="Align left edges"><i class="bi bi-align-start" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="align-center" data-i18n-title="act.align-center" title="Align centers horizontally"><i class="bi bi-align-center" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="align-right" data-i18n-title="act.align-right" title="Align right edges"><i class="bi bi-align-end" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="align-top" data-i18n-title="act.align-top" title="Align top edges"><i class="bi bi-align-top" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="align-middle" data-i18n-title="act.align-middle" title="Align centers vertically"><i class="bi bi-align-middle" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="align-bottom" data-i18n-title="act.align-bottom" title="Align bottom edges"><i class="bi bi-align-bottom" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="dist-h" data-i18n-title="act.dist-h" title="Equal gaps horizontally"><i class="bi bi-distribute-horizontal" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="dist-v" data-i18n-title="act.dist-v" title="Equal gaps vertically"><i class="bi bi-distribute-vertical" aria-hidden="true"></i></button>
+      </div>
+      <div class="small text-secondary mb-1" data-i18n="lbl.order">Order</div>
+      <div class="d-flex flex-wrap gap-1 mb-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="order-front" data-i18n-title="act.order-front" title="Bring to front"><i class="bi bi-front" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="order-forward" data-i18n-title="act.order-forward" title="Bring forward"><i class="bi bi-layer-forward" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="order-backward" data-i18n-title="act.order-backward" title="Send backward"><i class="bi bi-layer-backward" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="order-back" data-i18n-title="act.order-back" title="Send to back"><i class="bi bi-back" aria-hidden="true"></i></button>
+      </div>
+      <div class="small text-secondary mb-1" data-i18n="lbl.rotateGroup">Rotate and group</div>
+      <div class="d-flex flex-wrap gap-1 mb-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="rotate-left" data-i18n-title="act.rotate-left" title="Rotate left by 90°"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="rotate-right" data-i18n-title="act.rotate-right" title="Rotate right by 90°"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="group" data-i18n-title="act.group" title="Group (Ctrl+G)"><i class="bi bi-collection" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="ungroup" data-i18n-title="act.ungroup" title="Ungroup (Ctrl+Shift+G)"><i class="bi bi-grid" aria-hidden="true"></i></button>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="duplicate"><i class="bi bi-copy me-1" aria-hidden="true"></i><span data-i18n="btn.duplicate">Duplicate</span></button>
+        <button type="button" class="btn btn-sm btn-outline-danger" data-act="delete"><i class="bi bi-x-lg me-1" aria-hidden="true"></i><span data-i18n="btn.delete">Delete</span></button>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-magic" aria-hidden="true"></i><span data-i18n="cardStart">Templates and layout</span></summary>
+    <div class="ol-sec-body">
+      <div class="small text-secondary mb-2" data-i18n="hint.templates">Start with a ready diagram (it replaces the current page).</div>
+      <div class="input-group input-group-sm mb-3">
+        <select id="templateSel" class="form-select" data-i18n-title="hint.templates" title="Start with a ready diagram (it replaces the current page)."><option>{templates}</option></select>
+        <button type="button" class="btn btn-outline-secondary" id="templateBtn"><span data-i18n="btn.template">Apply</span></button>
+      </div>
+      <div class="small text-secondary mb-2" data-i18n="hint.layout">Arrange the connected shapes as a tree.</div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-layout="down"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i><span data-i18n="btn.layoutDown">Top to bottom</span></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-layout="right"><i class="bi bi-diagram-2 me-1" aria-hidden="true"></i><span data-i18n="btn.layoutRight">Left to right</span></button>
+        <button type="button" class="btn btn-sm btn-outline-danger ms-auto" id="clearBtn"><i class="bi bi-trash me-1" aria-hidden="true"></i><span data-i18n="btn.clear">Clear</span></button>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-file-earmark" aria-hidden="true"></i><span data-i18n="cardPage">Page</span></summary>
+    <div class="ol-sec-body">
+      <div class="row g-2 align-items-end">
+          <div class="col-12">
+            <div class="form-label small mb-1" data-i18n="lbl.background">Background</div>
+
+            <div id="bgBlock"></div>
+          </div>
+          <div class="col-6">
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="grid" data-page="grid"><label class="form-check-label small" for="grid" data-i18n="lbl.grid">Grid</label></div>
+          </div>
+          <div class="col-6">
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="snap" data-page="snap"><label class="form-check-label small" for="snap" data-i18n="lbl.snap">Snap to grid</label></div>
+          </div>
+          <div class="col-12">
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="junctions" data-page="junctions"><label class="form-check-label small" for="junctions" data-i18n="lbl.junctions">Automatic junction dots on wires</label></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label small mb-1 d-flex justify-content-between" for="gridSize"><span data-i18n="lbl.gridSize">Grid step</span><output id="gridSizeOut" class="de-num"></output></label>
+            <input type="range" id="gridSize" data-page="gridSize" class="form-range" min="5" max="50" step="5">
+          </div>
+          <div class="col-12">
+            <label class="form-label small mb-1 d-flex justify-content-between" for="padding"><span data-i18n="lbl.padding">Margin in the picture</span><output id="paddingOut" class="de-num"></output></label>
+            <input type="range" id="padding" data-page="padding" class="form-range" min="0" max="100" step="4">
+          </div>
+      </div>
+
+    </div>
+  </details>
+</template>
+
+<template data-block="export-body">
+  <p class="text-secondary small" data-i18n="exportDesc">Download the current page as a picture or a document, print it, or save the whole project to continue later.</p>
+  <div class="mb-3">
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="exportSelection"><label class="form-check-label small" for="exportSelection" data-i18n="lbl.exportSelection">Only the selected items</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="exportAllPages"><label class="form-check-label small" for="exportAllPages" data-i18n="lbl.exportAllPages">All pages in one PDF</label></div>
+  </div>
+
+  <div id="saveBlock" class="mb-3"></div>
+  <div class="d-grid gap-2">
+    <button type="button" class="btn btn-outline-secondary" id="exportSheetsBtn"><i class="bi bi-file-earmark-pdf me-1"></i><span data-i18n="fmt.pdfSheets">PDF on A4 sheets, real size</span></button>
+    <button type="button" class="btn btn-outline-secondary" id="printBtn" data-bs-dismiss="modal"><i class="bi bi-printer me-1"></i><span data-i18n="btn.print">Print</span></button>
+    <button type="button" class="btn btn-outline-primary" id="exportSaveBtn" data-bs-dismiss="modal"><i class="bi bi-save me-1"></i><span data-i18n="exportSave">Save project (.json)</span></button>
+  </div>
+
+</template>
+
+<!-- one shape of the palette: the interface copies it per shape, draws the shape's icon in the svg and puts its name -->
+<template data-block="shape-btn">
+<div class="col"><button type="button" class="btn btn-outline-secondary w-100 h-100 px-1 py-2 d-flex flex-column align-items-center gap-1" data-part="btn"><svg class="de-shape-icon" width="48" height="34" aria-hidden="true" data-part="icon"></svg><span class="small lh-sm ol-clamp-2 w-100" data-part="name"></span></button></div>
+</template>
+<!-- the palette's search (pages that have one) found nothing -->
+<template data-block="shape-none"><div class="col-12 small text-secondary" data-i18n="find.none">Nothing found</div></template>
+<!-- one page of the project above the canvas; "on": the page shown -->
+<template data-block="page-tab"><button type="button" class="btn btn-sm" data-ol-states="on: btn-secondary; off: btn-outline-secondary"></button></template>
+
+<!-- the print area (filled when printing) -->
+<template data-block="modals-extra">
+  <div id="printArea"></div>
+</template>

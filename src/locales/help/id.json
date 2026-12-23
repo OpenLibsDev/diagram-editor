@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Memulai",
+   "Pengaturan ada di kiri, area gambar di kanan (di ponsel area gambar ada di atas). Klik sebuah bentuk di kartu “Bentuk”: bentuk itu muncul di tengah tampilan. Atau pilih diagram siap pakai di “Templat dan tata letak” lalu ubah. Semuanya digambar di perangkat Anda; tidak ada yang diunggah."
+  ],
+  [
+   "Bentuk dan teks",
+   "Seret bentuk untuk memindahkannya dan seret kotak kecil pada bingkainya untuk mengubah ukurannya. Klik dua kali pada bentuk untuk mengetik teksnya langsung di tempat: Ctrl+Enter menyimpan teks, Esc membatalkan perubahan. Teks yang sama, fon, ukurannya, tebal, dan miring ada di kartu “Teks dan fon”, bersama warna teks dan perataan. Teks panjang dilipat di dalam bentuk."
+  ],
+  [
+   "Konektor",
+   "Pilih sebuah bentuk: empat titik bulat muncul di sisi-sisinya. Seret dari sebuah titik ke bentuk lain dan konektor digambar; konektor tetap menempel dan mengikuti kedua bentuk saat dipindahkan. Lepaskan di ruang kosong untuk membiarkan ujung bebas, lalu seret ujung itu ke sebuah bentuk nanti. Di ponsel gunakan alat “Hubungkan”: ketuk bentuk pertama, lalu yang kedua. Di kartu “Gaya” pilih jenis konektor (lurus, siku-siku, melengkung), panah di ujungnya, dan gaya garis; konektor dapat memiliki label. Tekukan: konektor yang dipilih menampilkan pegangan kecil di setiap ruas; seret untuk memindahkan ruas (garis tetap siku-siku dan ujungnya tetap menempel). Klik dua kali pada garis menambahkan tekukan (kotak yang bisa diseret), klik dua kali pada kotak menghapusnya, dan “Atur ulang tekukan” di kartu “Gaya” menata garis secara otomatis lagi."
+  ],
+  [
+   "Memilih dan menata",
+   "Klik memilih satu item, Shift+klik menambahkannya ke pilihan, menyeret di ruang kosong memilih semua yang ada di dalam bingkai, Ctrl+A memilih semuanya. Kartu “Atur” meratakan bentuk terpilih, menyamakan jarak di antaranya, mengubah urutan tumpukan, menggandakan, dan menghapus. Tombol panah memindahkan pilihan satu langkah kisi (satu piksel dengan Shift); Ctrl+C, Ctrl+V, dan Ctrl+D menyalin, menempel, dan menggandakan; Delete menghapus."
+  ],
+  [
+   "Templat, tata letak, dan halaman",
+   "Templat mengganti diagram saat ini dengan diagram alir, bagan organisasi, peta pikiran, atau proses; “Urungkan” mengembalikan yang sebelumnya. “Atas ke bawah” dan “Kiri ke kanan” menata bentuk yang terhubung sebagai pohon. Di kartu “Halaman” atur latar belakang atau jadikan transparan, tampilkan kisi, nyalakan atau matikan penempelan ke kisi, dan pilih margin di sekeliling diagram pada gambar yang diekspor."
+  ],
+  [
+   "Tampilan, ekspor, dan proyek",
+   "Perbesar dengan tombol di atas area gambar atau dengan Ctrl + roda mouse; “Paskan diagram” menampilkan semuanya, alat “Geser tampilan” (atau Spasi + seret) menggeser tampilan. “Ekspor” menyimpan diagram sebagai PNG, JPEG, WebP, SVG, atau PDF, dengan ukuran 1× hingga 4×, seluruhnya atau hanya pilihan. “Simpan proyek” membuat berkas .json yang dapat dimuat lagi dengan “Impor”. Pekerjaan Anda juga disimpan otomatis di browser: “Impor” → “Pulihkan pekerjaan yang belum disimpan”. “Urungkan” dan “Ulangi” (Ctrl+Z, Ctrl+Y) berlaku untuk setiap perubahan; “Log” mencantumkan apa yang telah dilakukan."
+  ],
+  [
+   "Kumpulan simbol, gambar, dan halaman",
+   "Di atas bentuk, pilih kumpulan simbol: umum, diagram alir, UML, ER, BPMN, atau jaringan. Ujung konektor untuk UML dan ER (pewarisan, agregasi, kaki gagak) ada di kartu “Gaya”. Bingkai atau pool adalah wadah: seret pada judulnya dan semua yang ada di dalamnya ikut berpindah. “Tambahkan gambar” menyisipkan berkas PNG, JPEG, WebP, GIF, atau SVG ke dalam diagram; berkas itu disimpan di dalam proyek. Di kartu “Atur” putar bentuk 90° dan kelompokkan bentuk (Ctrl+G) agar terpilih bersama. Di bawah area gambar terdapat halaman proyek: tambahkan halaman, beri nama, hapus. Ekspor juga menyediakan GIF, TIFF, dan BMP, satu PDF berisi semua halaman, PDF yang dipotong menjadi lembar A4 dalam ukuran sebenarnya untuk diagram besar, serta pencetakan."
+  ],
+  [
+   "Gambar di bawah diagram",
+   "Di kartu “Latar” pilih “Gambar” lalu sebuah berkas, atau kirim gambar ke sini dari aplikasi lain dan centang “Ditaruh di mana: Latar belakang”. Gambar berada di bawah gambar diagram, di atas warna halaman, dan mengisi area yang disimpan; halaman kosong mengambil ukuran gambar. Gambar ikut disimpan dalam PNG, SVG, PDF, dan proyek."
+  ]
+ ]
+}

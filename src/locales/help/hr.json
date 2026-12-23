@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Početak rada",
+   "Postavke su lijevo, područje crtanja desno (na telefonu je područje crtanja gore). Kliknite oblik na kartici „Oblici”: pojavit će se u sredini prikaza. Ili odaberite gotov dijagram u „Predlošci i raspored” i izmijenite ga. Sve se crta na vašem uređaju; ništa se ne šalje."
+  ],
+  [
+   "Oblici i tekst",
+   "Povucite oblik da ga premjestite, a povucite kvadratiće na okviru da mu promijenite veličinu. Dvaput kliknite oblik da upišete tekst na samom mjestu: Ctrl+Enter zadržava tekst, Esc odbacuje izmjenu. Isti tekst, font, njegova veličina, podebljano i kurziv nalaze se na kartici „Tekst i font”, zajedno s bojom teksta i poravnanjem. Dugačak tekst prelama se unutar oblika."
+  ],
+  [
+   "Spojnice",
+   "Odaberite oblik: na njegovim stranama pojavit će se četiri okrugle točke. Povucite od točke do drugog oblika i nastat će spojnica; ostaje pričvršćena i prati oba oblika pri premještanju. Ispustite je na praznom mjestu da ostane slobodan kraj, a kasnije taj kraj povucite na oblik. Na telefonu koristite alat „Poveži”: dodirnite prvi oblik, zatim drugi. Na kartici „Stil” odaberite vrstu spojnice (ravna, pod pravim kutom, zakrivljena), strelice na krajevima i stil linije; spojnica može imati natpis. Lomovi: odabrana spojnica ima malu ručicu na svakom odsječku; povucite je da pomaknete odsječak (linija ostaje pod pravim kutom, a krajevi ostaju pričvršćeni). Dvostruki klik na liniju dodaje lom (kvadratić koji možete povlačiti), dvostruki klik na kvadratić ga uklanja, a „Poništi lomove” na kartici „Stil” ponovno automatski vodi liniju."
+  ],
+  [
+   "Odabir i raspoređivanje",
+   "Klik odabire jedan objekt, Shift+klik dodaje ga odabiru, povlačenje po praznom mjestu odabire sve unutar okvira, Ctrl+A odabire sve. Kartica „Raspored” poravnava odabrane oblike, izjednačuje razmake među njima, mijenja redoslijed, duplicira i briše. Tipke sa strelicama pomiču odabir za korak mreže (uz Shift za jedan piksel); Ctrl+C, Ctrl+V i Ctrl+D kopiraju, lijepe i dupliciraju; Delete briše."
+  ],
+  [
+   "Predlošci, raspored i stranica",
+   "Predložak zamjenjuje trenutačni dijagram dijagramom toka, organizacijskom shemom, mentalnom mapom ili procesom; „Poništi” vraća prethodni. „Odozgo prema dolje” i „Slijeva nadesno” slažu povezane oblike u stablo. Na kartici „Stranica” postavite pozadinu ili prozirnost, prikažite mrežu, uključite ili isključite priljepljivanje uz mrežu i odaberite marginu oko dijagrama na izvezenoj slici."
+  ],
+  [
+   "Prikaz, izvoz i projekt",
+   "Zumirajte gumbima iznad područja crtanja ili Ctrl + kotačićem miša; „Prilagodi dijagram” prikazuje sve, alat „Pomakni prikaz” (ili razmaknica + povlačenje) pomiče prikaz. „Izvoz” sprema dijagram kao PNG, JPEG, WebP, SVG ili PDF, u veličini od 1× do 4×, cijeli ili samo odabrano. „Spremi projekt” stvara datoteku .json koju kasnije učitate putem „Uvoz”. Rad se također automatski sprema u pregledniku: „Uvoz” → „Vrati nespremljeni rad”. „Poništi” i „Ponovi” (Ctrl+Z, Ctrl+Y) vrijede za svaku izmjenu; „Zapisnik” prikazuje što je učinjeno."
+  ],
+  [
+   "Skupovi simbola, slike i stranice",
+   "Iznad oblika odaberite skup simbola: opći, dijagram toka, UML, ER, BPMN ili mreža. Krajevi spojnica za UML i ER (nasljeđivanje, agregacija, vranina noga) nalaze se na kartici „Stil”. Okvir ili pool je spremnik: povucite ga za naslov i sve unutar njega pomaknut će se s njim. „Dodaj sliku” umeće u dijagram datoteku PNG, JPEG, WebP, GIF ili SVG; čuva se unutar projekta. Na kartici „Raspored” zakrenite oblik za 90° i grupirajte oblike (Ctrl+G) kako bi se odabirali zajedno. Ispod područja crtanja su stranice projekta: dodajte stranicu, imenujte je, izbrišite je. Izvoz nudi i GIF, TIFF i BMP, jedan PDF sa svim stranicama, PDF podijeljen na listove A4 u stvarnoj veličini za velike dijagrame te ispis."
+  ],
+  [
+   "Slika ispod dijagrama",
+   "U kartici „Pozadina” odaberite „Slika” i datoteku ili pošaljite sliku ovamo iz druge aplikacije i označite „Kamo umetnuti: Pozadina”. Slika leži ispod crteža, na boji stranice, i ispunjava područje koje se sprema; prazna stranica dobiva veličinu slike. Sprema se u PNG, SVG, PDF i u projekt."
+  ]
+ ]
+}

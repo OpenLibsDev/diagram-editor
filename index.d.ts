@@ -1,11 +1,12 @@
-// Type definitions for @openlibsdev/diagram-editor 1.0.1
-// Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/diagram-editor/
+// Type definitions for @openlibsdev/diagram-editor 1.1.0: the library (src/diagram-editor.js).
+// Made from the library's own exports. Documentation: https://openlibs.dev/en/lib/diagram-editor/
+
 /** Diagram model and drawing: flowcharts, org charts, network and electrical diagrams. Shapes, connectors with automatic routing, groups, pages, templates, export to SVG, PNG and PDF. No DOM needed for the model. */
 declare const DiagramEditor: {
   /** Text alignments: left, center, right. */
   readonly ALIGNS: readonly any[];
   /** Name, version and release date of the library: {name, version, created}. */
-  readonly APP: Record<string, any>;
+  readonly APP: { readonly name: string; readonly version: string; readonly created?: string; readonly [key: string]: any };
   /** Line end markers: arrows, triangles, diamonds, circle and the ER crow's-foot ends. */
   readonly ARROWS: readonly any[];
   /** Height of a container's title band, in pixels. */
@@ -126,6 +127,8 @@ declare const DiagramEditor: {
   readonly order: (d?: any, ids?: any, how?: any) => any;
   /** Right-angle polyline from one point through via points to another, leaving and entering along the given sides. */
   readonly orthoThrough: (a?: any, sa?: any, vias?: any, b?: any, sb?: any) => any;
+  /** The page’s picture (page.image: {src, fit: cover|contain|stretch|tile, opacity}) as SVG elements filling the given area, to put under the drawing in your own SVG; "" when there is none. toSVG, toCanvas and toBlob draw it themselves. */
+  readonly pageImageMarkup: (d?: any, box?: any, id?: any) => any;
   /** JSON → diagram or project. */
   readonly parse: (data?: any) => any;
   /** Pins of a shape as seen (electrical and logic symbols): [{x, y, side}]. */
@@ -251,6 +254,7 @@ export declare const normalize: typeof DiagramEditor["normalize"];
 export declare const normalizeProject: typeof DiagramEditor["normalizeProject"];
 export declare const order: typeof DiagramEditor["order"];
 export declare const orthoThrough: typeof DiagramEditor["orthoThrough"];
+export declare const pageImageMarkup: typeof DiagramEditor["pageImageMarkup"];
 export declare const parse: typeof DiagramEditor["parse"];
 export declare const pins: typeof DiagramEditor["pins"];
 export declare const primitives: typeof DiagramEditor["primitives"];

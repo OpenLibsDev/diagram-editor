@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Začínáme",
+   "Nastavení je vlevo, kreslicí plocha vpravo (na telefonu je kreslicí plocha nahoře). Klikněte na tvar na kartě „Tvary“: objeví se uprostřed zobrazení. Nebo vyberte hotový diagram v „Šablony a rozložení“ a upravte ho. Vše se kreslí ve vašem zařízení; nic se nikam nenahrává."
+  ],
+  [
+   "Tvary a text",
+   "Tažením tvar přesunete, tažením za čtverečky na rámečku změníte jeho velikost. Dvojklikem na tvar napíšete text přímo na místě: Ctrl+Enter text ponechá, Esc změnu zahodí. Stejný text, písmo, jeho velikost, tučné písmo a kurzíva jsou na kartě „Text a písmo“, spolu s barvou textu a zarovnáním. Dlouhý text se uvnitř tvaru zalamuje."
+  ],
+  [
+   "Spojnice",
+   "Vyberte tvar: na jeho stranách se objeví čtyři kulaté body. Táhněte z bodu k jinému tvaru a vznikne spojnice; zůstává připojená a při přesouvání sleduje oba tvary. Pusťte ji na prázdném místě, aby zůstal volný konec, a později ten konec přetáhněte na tvar. Na telefonu použijte nástroj „Propojit“: klepněte na první tvar, pak na druhý. Na kartě „Styl“ zvolte druh spojnice (rovná, pravoúhlá, zakřivená), šipky na koncích a styl čáry; spojnice může mít popisek. Ohyby: vybraná spojnice má na každém úseku malý úchyt; tažením úsek posunete (čára zůstane pravoúhlá a konce zůstanou připojené). Dvojklik na čáru přidá ohyb (čtvereček, který lze táhnout), dvojklik na čtvereček ho odstraní a „Zrušit zlomy“ na kartě „Styl“ vede čáru znovu automaticky."
+  ],
+  [
+   "Výběr a uspořádání",
+   "Kliknutí vybere jeden objekt, Shift+kliknutí ho přidá k výběru, tažení po prázdném místě vybere vše uvnitř rámečku, Ctrl+A vybere vše. Karta „Uspořádat“ zarovnává vybrané tvary, sjednocuje mezery mezi nimi, mění pořadí překrytí, duplikuje a maže. Šipky na klávesnici posouvají výběr o krok mřížky (se Shiftem o jeden pixel); Ctrl+C, Ctrl+V a Ctrl+D kopírují, vkládají a duplikují; Delete maže."
+  ],
+  [
+   "Šablony, rozmístění a stránka",
+   "Šablona nahradí aktuální diagram vývojovým diagramem, organizačním schématem, myšlenkovou mapou nebo procesem; „Zpět“ vrátí předchozí. „Shora dolů“ a „Zleva doprava“ rozmístí propojené tvary do stromu. Na kartě „Stránka“ nastavte pozadí nebo průhlednost, zobrazte mřížku, zapněte či vypněte přichytávání k mřížce a zvolte okraj kolem diagramu v exportovaném obrázku."
+  ],
+  [
+   "Zobrazení, export a projekt",
+   "Přibližujte tlačítky nad kreslicí plochou nebo Ctrl + kolečkem myši; „Přizpůsobit diagram“ ukáže vše, nástroj „Posunout pohled“ (nebo mezerník + tažení) posouvá zobrazení. „Export“ uloží diagram jako PNG, JPEG, WebP, SVG nebo PDF, ve velikosti 1× až 4×, celý nebo jen výběr. „Uložit projekt“ vytvoří soubor .json, který později načtete přes „Import“. Práce se také automaticky ukládá v prohlížeči: „Import“ → „Obnovit neuloženou práci“. „Zpět“ a „Znovu“ (Ctrl+Z, Ctrl+Y) fungují pro každou změnu; „Deník“ ukazuje, co bylo provedeno."
+  ],
+  [
+   "Sady symbolů, obrázky a stránky",
+   "Nad tvary zvolte sadu symbolů: obecné, vývojový diagram, UML, ER, BPMN nebo síť. Konce spojnic pro UML a ER (dědičnost, agregace, vraní noha) jsou na kartě „Styl“. Rámeček nebo pool je kontejner: táhněte ho za titulek a vše uvnitř se posune s ním. „Přidat obrázek“ vloží do diagramu soubor PNG, JPEG, WebP, GIF nebo SVG; je uložen v projektu. Na kartě „Uspořádat“ otočte tvar o 90° a seskupte tvary (Ctrl+G), aby se vybíraly společně. Pod kreslicí plochou jsou stránky projektu: přidejte stránku, pojmenujte ji, smažte ji. Export nabízí také GIF, TIFF a BMP, jedno PDF se všemi stránkami, PDF rozdělené na listy A4 ve skutečné velikosti pro velké diagramy a tisk."
+  ],
+  [
+   "Obrázek pod diagramem",
+   "V kartě „Pozadí“ zvolte „Obrázek“ a soubor, nebo sem pošlete obrázek z jiné aplikace a zaškrtněte „Kam vložit: Pozadí“. Obrázek leží pod kresbou, na barvě stránky, a vyplní ukládanou oblast; prázdná stránka dostane velikost obrázku. Ukládá se do PNG, SVG, PDF i do projektu."
+  ]
+ ]
+}

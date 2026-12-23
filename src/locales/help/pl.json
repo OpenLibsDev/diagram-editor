@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Pierwsze kroki",
+   "Ustawienia są po lewej, obszar rysowania po prawej (na telefonie obszar rysowania jest u góry). Kliknij kształt na karcie „Kształty”: pojawi się na środku widoku. Albo wybierz gotowy diagram w „Szablony i układ” i zmień go. Wszystko jest rysowane na Twoim urządzeniu; nic nie jest wysyłane."
+  ],
+  [
+   "Kształty i tekst",
+   "Przeciągnij kształt, aby go przesunąć, i przeciągnij małe kwadraty na ramce, aby zmienić rozmiar. Kliknij kształt dwukrotnie, aby wpisać tekst na miejscu: Ctrl+Enter zachowuje tekst, Esc porzuca zmianę. Ten sam tekst, czcionka, jej rozmiar, pogrubienie i kursywa są na karcie „Tekst i czcionka”, razem z kolorem tekstu i wyrównaniem. Długi tekst zawija się wewnątrz kształtu."
+  ],
+  [
+   "Łączniki",
+   "Zaznacz kształt: po jego bokach pojawią się cztery okrągłe punkty. Przeciągnij od punktu do innego kształtu, a powstanie łącznik; pozostaje przyczepiony i podąża za oboma kształtami przy przesuwaniu. Upuść go na pustym miejscu, aby zostawić wolny koniec, a później przeciągnij ten koniec na kształt. Na telefonie użyj narzędzia „Połącz”: dotknij pierwszego kształtu, potem drugiego. Na karcie „Styl” wybierz rodzaj łącznika (prosty, pod kątem prostym, zakrzywiony), strzałki na końcach i styl linii; łącznik może mieć etykietę. Załamania: zaznaczony łącznik ma mały uchwyt na każdym odcinku; przeciągnij go, aby przesunąć odcinek (linia pozostaje pod kątem prostym, a końce pozostają przyczepione). Dwukrotne kliknięcie linii dodaje załamanie (kwadrat, który można przeciągać), dwukrotne kliknięcie kwadratu je usuwa, a „Resetuj załamania” na karcie „Styl” znów prowadzi linię automatycznie."
+  ],
+  [
+   "Zaznaczanie i układanie",
+   "Kliknięcie zaznacza jeden element, Shift+kliknięcie dodaje go do zaznaczenia, przeciągnięcie po pustym miejscu zaznacza wszystko w ramce, Ctrl+A zaznacza wszystko. Karta „Rozmieść” wyrównuje zaznaczone kształty, wyrównuje odstępy między nimi, zmienia kolejność, duplikuje i usuwa. Klawisze strzałek przesuwają zaznaczenie o krok siatki (z Shift o jeden piksel); Ctrl+C, Ctrl+V i Ctrl+D kopiują, wklejają i duplikują; Delete usuwa."
+  ],
+  [
+   "Szablony, rozmieszczenie i strona",
+   "Szablon zastępuje bieżący diagram schematem blokowym, schematem organizacyjnym, mapą myśli lub procesem; „Cofnij” przywraca poprzedni. „Z góry na dół” i „Od lewej do prawej” układają połączone kształty w drzewo. Na karcie „Strona” ustaw tło lub przezroczystość, pokaż siatkę, włącz lub wyłącz przyciąganie do siatki i wybierz margines wokół diagramu na eksportowanym obrazie."
+  ],
+  [
+   "Widok, eksport i projekt",
+   "Powiększaj przyciskami nad obszarem rysowania lub Ctrl + kółkiem myszy; „Dopasuj diagram” pokazuje wszystko, narzędzie „Przesuń widok” (albo Spacja + przeciąganie) przesuwa widok. „Eksport” zapisuje diagram jako PNG, JPEG, WebP, SVG lub PDF, w rozmiarze od 1× do 4×, cały lub tylko zaznaczenie. „Zapisz projekt” tworzy plik .json, który później wczytasz przez „Import”. Praca jest też automatycznie zapisywana w przeglądarce: „Import” → „Przywróć niezapisaną pracę”. „Cofnij” i „Ponów” (Ctrl+Z, Ctrl+Y) działają dla każdej zmiany; „Dziennik” pokazuje, co zostało zrobione."
+  ],
+  [
+   "Zestawy symboli, obrazy i strony",
+   "Nad kształtami wybierz zestaw symboli: ogólne, schemat blokowy, UML, ER, BPMN lub sieć. Zakończenia łączników dla UML i ER (dziedziczenie, agregacja, kurza stopka) są na karcie „Styl”. Ramka lub pula to kontener: przeciągnij go za tytuł, a wszystko w środku przesunie się razem z nim. „Dodaj obraz” wstawia do diagramu plik PNG, JPEG, WebP, GIF lub SVG; jest on przechowywany w projekcie. Na karcie „Rozmieść” obróć kształt o 90° i zgrupuj kształty (Ctrl+G), aby były zaznaczane razem. Pod obszarem rysowania są strony projektu: dodaj stronę, nazwij ją, usuń. Eksport oferuje też GIF, TIFF i BMP, jeden PDF ze wszystkimi stronami, PDF podzielony na arkusze A4 w rzeczywistym rozmiarze dla dużych diagramów oraz drukowanie."
+  ],
+  [
+   "Obraz pod diagramem",
+   "Na karcie „Tło” wybierz „Obraz” i plik albo wyślij tu obraz z innej aplikacji i zaznacz „Gdzie wstawić: Tło”. Obraz leży pod rysunkiem, na kolorze strony, i wypełnia zapisywany obszar; pusta strona przyjmuje rozmiar obrazu. Zapisuje się w PNG, SVG, PDF i w projekcie."
+  ]
+ ]
+}

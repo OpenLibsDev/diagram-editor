@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Başlarken",
+   "Ayarlar solda, çizim alanı sağdadır (telefonda çizim alanı üstte yer alır). “Şekiller” kartındaki bir şekle tıklayın: görünümün ortasında belirir. Ya da “Şablonlar ve yerleşim” bölümünden hazır bir diyagram seçip değiştirin. Her şey cihazınızda çizilir; hiçbir şey yüklenmez."
+  ],
+  [
+   "Şekiller ve metin",
+   "Bir şekli taşımak için sürükleyin, yeniden boyutlandırmak için çerçevesindeki küçük kareleri sürükleyin. Metni yerinde yazmak için şekle çift tıklayın: Ctrl+Enter metni korur, Esc değişikliği iptal eder. Aynı metin, yazı tipi, boyutu, kalın ve italik “Metin ve yazı tipi” kartında bulunur; metin rengi ve hizalama da oradadır. Uzun metin şeklin içinde satırlara bölünür."
+  ],
+  [
+   "Bağlayıcılar",
+   "Bir şekil seçin: kenarlarında dört yuvarlak nokta belirir. Bir noktadan başka bir şekle sürükleyin, bir bağlayıcı çizilir; bağlı kalır ve şekilleri taşıdığınızda ikisini de izler. Serbest bir uç bırakmak için boş alana bırakın, ucu daha sonra bir şeklin üzerine sürükleyin. Telefonda “Bağla” aracını kullanın: önce ilk şekle, sonra ikincisine dokunun. “Stil” kartında bağlayıcı türünü (düz, dik açılı, eğri), uçlardaki okları ve çizgi stilini seçin; bağlayıcının bir etiketi olabilir. Kırılımlar: seçili bir bağlayıcının her parçasında küçük bir tutamak vardır; parçayı taşımak için sürükleyin (çizgi dik açılı kalır, uçları bağlı kalır). Çizgiye çift tıklamak bir kırılım ekler (sürükleyebileceğiniz bir kare), kareye çift tıklamak onu kaldırır; “Stil” kartındaki “Kırılmaları sıfırla” çizgiyi yeniden otomatik çizer."
+  ],
+  [
+   "Seçme ve düzenleme",
+   "Tıklama bir öğeyi seçer, Shift+tıklama seçime ekler, boş alanda sürüklemek çerçevenin içindeki her şeyi seçer, Ctrl+A tümünü seçer. “Düzenle” kartı seçili şekilleri hizalar, aralarındaki boşlukları eşitler, hangisinin önde olacağını değiştirir, çoğaltır ve siler. Ok tuşları seçimi bir ızgara adımı kadar (Shift ile bir piksel) taşır; Ctrl+C, Ctrl+V ve Ctrl+D kopyalar, yapıştırır ve çoğaltır; Delete siler."
+  ],
+  [
+   "Şablonlar, yerleşim ve sayfa",
+   "Bir şablon geçerli diyagramı bir akış şeması, organizasyon şeması, zihin haritası veya süreçle değiştirir; “Geri al” öncekini geri getirir. “Yukarıdan aşağıya” ve “Soldan sağa” bağlı şekilleri ağaç biçiminde dizer. “Sayfa” kartında arka planı ayarlayın veya saydam yapın, ızgarayı gösterin, ızgaraya yapışmayı açıp kapatın ve dışa aktarılan resimde diyagramın çevresindeki kenar boşluğunu seçin."
+  ],
+  [
+   "Görünüm, dışa aktarma ve proje",
+   "Çizim alanının üstündeki düğmelerle veya Ctrl + fare tekerleğiyle yakınlaştırın; “Diyagramı sığdır” her şeyi gösterir, “Görünümü kaydır” aracı (veya Boşluk + sürükleme) görünümü kaydırır. “Dışa aktar” diyagramı PNG, JPEG, WebP, SVG veya PDF olarak, 1× ile 4× arası boyutta, tamamını ya da yalnızca seçimi kaydeder. “Projeyi kaydet” daha sonra “İçe aktar” ile yükleyebileceğiniz bir .json dosyası oluşturur. Çalışmanız tarayıcıda otomatik olarak da kaydedilir: “İçe aktar” → “Kaydedilmemiş çalışmayı geri yükle”. “Geri al” ve “Yinele” (Ctrl+Z, Ctrl+Y) her değişiklik için çalışır; “Günlük” yapılanları listeler."
+  ],
+  [
+   "Sembol setleri, resimler ve sayfalar",
+   "Şekillerin üstünden bir sembol seti seçin: genel, akış şeması, UML, ER, BPMN veya ağ. UML ve ER için bağlayıcı uçları (kalıtım, toplama, kaz ayağı) “Stil” kartındadır. Çerçeve veya havuz bir kapsayıcıdır: başlığından sürükleyin, içindeki her şey onunla birlikte taşınır. “Resim ekle” diyagrama bir PNG, JPEG, WebP, GIF veya SVG dosyası ekler; dosya projenin içinde saklanır. “Düzenle” kartında bir şekli 90° döndürün ve şekilleri gruplayın (Ctrl+G); böylece birlikte seçilirler. Çizim alanının altında projenin sayfaları bulunur: sayfa ekleyin, adlandırın, silin. Dışa aktarma ayrıca GIF, TIFF ve BMP, tüm sayfaları içeren tek bir PDF, büyük diyagramlar için gerçek boyutta A4 sayfalara bölünmüş bir PDF ve yazdırma sunar."
+  ],
+  [
+   "Diyagramın altında resim",
+   "“Arka plan” kartında “Resim” seçin ve bir dosya belirleyin ya da başka bir uygulamadan buraya resim gönderip “Nereye konsun: Arka plan” işaretleyin. Resim çizimin altında, sayfa renginin üstünde durur ve kaydedilen alanı doldurur; boş sayfa resmin boyutunu alır. PNG, SVG, PDF ve projeye kaydedilir."
+  ]
+ ]
+}

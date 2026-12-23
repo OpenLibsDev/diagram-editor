@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Fillimi",
+   "Cilësimet janë majtas, zona e vizatimit djathtas (në telefon zona e vizatimit është lart). Kliko një formë te karta «Formati»: ajo shfaqet në mes të pamjes. Ose zgjidh një diagram të gatshëm te «Shabllonet dhe vendosja» dhe ndryshoje. Gjithçka vizatohet në pajisjen tënde; asgjë nuk ngarkohet."
+  ],
+  [
+   "Format dhe teksti",
+   "Tërhiq një formë për ta lëvizur dhe tërhiq katrorët e vegjël në kornizë për t’i ndryshuar madhësinë. Kliko dy herë mbi një formë për të shkruar tekstin aty në vend: Ctrl+Enter e ruan tekstin, Esc e hedh poshtë ndryshimin. I njëjti tekst, shkronja, madhësia, të trashat dhe të pjerrëtat gjenden te karta «Teksti dhe shkronjat», bashkë me ngjyrën e tekstit dhe rreshtimin. Teksti i gjatë thyhet brenda formës."
+  ],
+  [
+   "Lidhësit",
+   "Zgjidh një formë: në anët e saj shfaqen katër pika të rrumbullakëta. Tërhiq nga një pikë te një formë tjetër dhe vizatohet një lidhës; ai mbetet i ngjitur dhe i ndjek të dyja format kur i lëviz. Lëshoje në hapësirë boshe për të lënë një skaj të lirë dhe tërhiqe skajin mbi një formë më vonë. Në telefon përdor veglën «Lidh»: prek formën e parë, pastaj të dytën. Te karta «Stili» zgjidh llojin e lidhësit (i drejtë, me kënde të drejta, i lakuar), shigjetat në skaje dhe stilin e vijës; një lidhës mund të ketë një etiketë. Përkuljet: një lidhës i zgjedhur ka një dorezë të vogël në çdo segment; tërhiqe për ta lëvizur segmentin (vija mbetet me kënde të drejta dhe skajet mbeten të lidhura). Klikimi dyfish mbi vijë shton një përkulje (një katror që mund ta tërheqësh), klikimi dyfish mbi katror e heq, dhe «Rivendos thyerjet» te karta «Stili» e rishtron vijën automatikisht."
+  ],
+  [
+   "Përzgjedhja dhe rregullimi",
+   "Një klikim zgjedh një element, Shift+klikim e shton te përzgjedhja, tërheqja në hapësirë boshe zgjedh gjithçka brenda kornizës, Ctrl+A zgjedh të gjitha. Karta «Rregullo» rreshton format e zgjedhura, barazon hapësirat mes tyre, ndryshon cila është përpara, dyfishon dhe fshin. Tastet me shigjeta e lëvizin përzgjedhjen me një hap rrjete (me Shift me një piksel); Ctrl+C, Ctrl+V dhe Ctrl+D kopjojnë, ngjitin dhe dyfishojnë; Delete fshin."
+  ],
+  [
+   "Shabllonet, renditja dhe faqja",
+   "Një shabllon e zëvendëson diagramin aktual me një bllok-skemë, një organigramë, një hartë mendore ose një proces; «Zhbëj» e kthen të mëparshmin. «Nga lart poshtë» dhe «Nga e majta në të djathtë» i rendisin format e lidhura si pemë. Te karta «Faqja» cakto sfondin ose bëje të tejdukshëm, shfaq rrjetën, ndiz ose fik përputhjen me rrjetën dhe zgjidh kufirin rreth diagramit në figurën e eksportuar."
+  ],
+  [
+   "Pamja, eksporti dhe projekti",
+   "Zmadho me butonat mbi zonën e vizatimit ose me Ctrl + rrotën e miut; «Përshtat diagramin» tregon gjithçka, vegla «Lëviz pamjen» (ose Hapësirë + tërheqje) e zhvendos pamjen. «Eksporto» e ruan diagramin si PNG, JPEG, WebP, SVG ose PDF, nga 1× deri në 4×, të plotë ose vetëm përzgjedhjen. «Ruaj projektin» krijon një skedar .json që mund ta ngarkosh më vonë me «Importo». Puna ruhet edhe automatikisht në shfletues: «Importo» → «Rikthe punën e paruajtur». «Zhbëj» dhe «Ribëj» (Ctrl+Z, Ctrl+Y) vlejnë për çdo ndryshim; «Ditar» tregon çfarë është bërë."
+  ],
+  [
+   "Grupet e simboleve, figurat dhe faqet",
+   "Mbi format zgjidh një grup simbolesh: të përgjithshme, bllok-skemë, UML, ER, BPMN ose rrjet. Skajet e lidhësve për UML dhe ER (trashëgimi, agregim, këmba e sorrës) janë te karta «Stili». Korniza ose pool-i është një mbajtës: tërhiqe nga titulli dhe gjithçka brenda tij lëviz bashkë me të. «Shto një figurë» fut në diagram një skedar PNG, JPEG, WebP, GIF ose SVG; ai ruhet brenda projektit. Te karta «Rregullo» rrotullo një formë me 90° dhe grupo format (Ctrl+G) që të zgjidhen bashkë. Nën zonën e vizatimit janë faqet e projektit: shto një faqe, emërtoje, fshije. Eksporti ofron edhe GIF, TIFF dhe BMP, një PDF me të gjitha faqet, një PDF të ndarë në fletë A4 në madhësi reale për diagramet e mëdha, si dhe shtypjen."
+  ],
+  [
+   "Foto nën diagram",
+   "Te karta «Sfondi» zgjidhni «Figurë» dhe një skedar, ose dërgoni këtu një foto nga një aplikacion tjetër dhe shënoni «Ku të vendoset: Sfondi». Fotoja qëndron nën vizatim, mbi ngjyrën e faqes, dhe mbush zonën që ruhet; një faqe bosh merr madhësinë e fotos. Ruhet në PNG, SVG, PDF dhe në projekt."
+  ]
+ ]
+}

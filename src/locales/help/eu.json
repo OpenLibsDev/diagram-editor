@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Lehen urratsak",
+   "Ezarpenak ezkerrean daude eta marrazketa-eremua eskuinean (telefonoan marrazketa-eremua goian dago). Egin klik forma batean «Formak» txartelean: ikuspegiaren erdian agertuko da. Edo aukeratu prest dagoen diagrama bat «Txantiloiak eta antolaketa» atalean eta aldatu. Dena zure gailuan marrazten da; ez da ezer igotzen."
+  ],
+  [
+   "Formak eta testua",
+   "Arrastatu forma bat mugitzeko, eta arrastatu markoko lauki txikiak tamaina aldatzeko. Egin klik bikoitza forma batean testua bertan idazteko: Ctrl+Enter-ek testua gordetzen du, Esc-ek aldaketa baztertzen du. Testu bera, letra-tipoa, tamaina, lodia eta etzana «Testua eta letra-tipoa» txartelean daude, testuaren kolorearekin eta lerrokatzearekin batera. Testu luzea formaren barruan egokitzen da."
+  ],
+  [
+   "Lotuneak",
+   "Hautatu forma bat: lau puntu biribil agertuko dira haren alboetan. Arrastatu puntu batetik beste forma batera eta lotune bat marraztuko da; lotuta geratzen da eta bi formei jarraitzen die mugitzean. Askatu leku huts batean mutur aske bat uzteko, eta arrastatu muturra forma batera geroago. Telefonoan erabili «Konektatu» tresna: ukitu lehen forma, gero bigarrena. «Estiloa» txartelean aukeratu lotune mota (zuzena, angelu zuzenekoa, kurbatua), muturretako geziak eta lerro-estiloa; lotune batek etiketa izan dezake. Tolesturak: hautatutako lotune batek helduleku txiki bat du zati bakoitzean; arrastatu zatia mugitzeko (lerroak angelu zuzenak gordetzen ditu eta muturrak lotuta geratzen dira). Klik bikoitza lerroan tolestura bat gehitzen du (arrasta daitekeen lauki bat), klik bikoitza laukian kendu egiten du, eta «Estiloa» txarteleko «Berrezarri tolesturak» botoiak lerroa berriro automatikoki marrazten du."
+  ],
+  [
+   "Hautatzea eta antolatzea",
+   "Klik batek elementu bat hautatzen du, Maius+klik-ek hautapenari gehitzen dio, leku hutsean arrastatzeak markoaren barruko guztia hautatzen du, Ctrl+A-k dena hautatzen du. «Antolatu» txartelak hautatutako formak lerrokatzen ditu, haien arteko tarteak berdintzen ditu, ordena aldatzen du, bikoizten eta ezabatzen du. Gezi-teklek hautapena sareta-urrats bat mugitzen dute (Maius-ekin pixel bat); Ctrl+C, Ctrl+V eta Ctrl+D-k kopiatu, itsatsi eta bikoiztu egiten dute; Delete-k ezabatu."
+  ],
+  [
+   "Txantiloiak, antolaketa eta orria",
+   "Txantiloi batek uneko diagrama ordezten du fluxu-diagrama, organigrama, buru-mapa edo prozesu batekin; «Desegin»-k aurrekoa itzultzen du. «Goitik behera» eta «Ezkerretik eskuinera» botoiek lotutako formak zuhaitz gisa antolatzen dituzte. «Orria» txartelean ezarri atzeko planoa edo egin gardena, erakutsi sareta, piztu edo itzali saretara doitzea eta aukeratu diagramaren inguruko marjina esportatutako irudian."
+  ],
+  [
+   "Ikuspegia, esportazioa eta proiektua",
+   "Egin zoom marrazketa-eremuaren gaineko botoiekin edo Ctrl + saguaren gurpilarekin; «Doitu diagrama»-ek dena erakusten du, «Mugitu ikuspegia» tresnak (edo Zuriunea + arrastatu) ikuspegia mugitzen du. «Esportatu»-ek diagrama PNG, JPEG, WebP, SVG edo PDF gisa gordetzen du, 1×-tik 4×-ra, osorik edo hautapena bakarrik. «Gorde proiektua»-ek .json fitxategi bat sortzen du, gero «Inportatu» bidez kargatzeko. Lana nabigatzailean ere automatikoki gordetzen da: «Inportatu» → «Leheneratu gorde gabeko lana». «Desegin» eta «Berregin» (Ctrl+Z, Ctrl+Y) edozein aldaketarako balio dute; «Egunkaria»-ek egindakoa zerrendatzen du."
+  ],
+  [
+   "Ikur-multzoak, irudiak eta orriak",
+   "Formen gainean aukeratu ikur-multzo bat: orokorra, fluxu-diagrama, UML, ER, BPMN edo sarea. UML eta ER lotuneen muturrak (herentzia, agregazioa, bele-hanka) «Estiloa» txartelean daude. Markoa edo poola edukiontzi bat da: arrastatu izenburutik eta barruan dagoen guztia berarekin mugituko da. «Gehitu irudi bat» botoiak PNG, JPEG, WebP, GIF edo SVG fitxategi bat txertatzen du diagraman; proiektuaren barruan gordetzen da. «Antolatu» txartelean biratu forma bat 90° eta taldekatu formak (Ctrl+G) batera hauta daitezen. Marrazketa-eremuaren azpian proiektuaren orriak daude: gehitu orri bat, eman izena, ezabatu. Esportazioak GIF, TIFF eta BMP ere eskaintzen ditu, orri guztiak dituen PDF bat, diagrama handietarako benetako tamainan A4 orrietan zatitutako PDF bat, eta inprimatzea."
+  ],
+  [
+   "Irudia diagramaren azpian",
+   "«Atzealdea» txartelean aukeratu «Irudia» eta fitxategi bat, edo bidali irudi bat hona beste aplikazio batetik eta markatu «Non jarri: Atzeko planoa». Irudia marrazkiaren azpian dago, orriaren kolorearen gainean, eta gordetzen den eremua betetzen du; orri hutsak irudiaren tamaina hartzen du. PNG, SVG, PDF eta proiektuan gordetzen da."
+  ]
+ ]
+}

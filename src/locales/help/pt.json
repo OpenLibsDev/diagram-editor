@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primeiros passos",
+   "As definições estão à esquerda e a área de desenho à direita (num telemóvel, a área de desenho fica em cima). Clique numa forma no cartão «Formas»: ela aparece no meio da vista. Ou escolha um diagrama pronto em «Modelos e disposição» e altere-o. Tudo é desenhado no seu dispositivo; nada é enviado."
+  ],
+  [
+   "Formas e texto",
+   "Arraste uma forma para a mover e arraste os pequenos quadrados da moldura para a redimensionar. Faça duplo clique numa forma para escrever o texto no próprio local: Ctrl+Enter mantém o texto, Esc descarta a alteração. O mesmo texto, o tipo de letra, o tamanho, o negrito e o itálico estão no cartão «Texto e tipo de letra», com a cor do texto e o alinhamento. O texto longo quebra dentro da forma."
+  ],
+  [
+   "Conectores",
+   "Selecione uma forma: surgem quatro pontos redondos nos seus lados. Arraste de um ponto até outra forma e é desenhado um conector; fica preso e acompanha as duas formas quando as move. Largue-o num espaço vazio para deixar uma extremidade livre e arraste-a mais tarde para uma forma. Num telemóvel use a ferramenta «Ligar»: toque na primeira forma e depois na segunda. No cartão «Estilo» escolha o tipo de conector (reto, em ângulos retos, curvo), as setas nas extremidades e o estilo da linha; um conector pode ter uma legenda. Dobras: um conector selecionado mostra uma pequena pega em cada troço; arraste-a para mover o troço (a linha mantém ângulos retos e as extremidades continuam presas). Duplo clique na linha acrescenta uma dobra (um quadrado que pode arrastar), duplo clique no quadrado remove-a, e «Repor dobras» no cartão «Estilo» volta a traçar a linha automaticamente."
+  ],
+  [
+   "Seleção e organização",
+   "Um clique seleciona um item, Shift+clique acrescenta-o à seleção, arrastar num espaço vazio seleciona tudo o que estiver dentro da moldura, Ctrl+A seleciona tudo. O cartão «Organizar» alinha as formas selecionadas, iguala os espaços entre elas, muda qual fica à frente, duplica e elimina. As teclas de seta movem a seleção um passo da grelha (um píxel com Shift); Ctrl+C, Ctrl+V e Ctrl+D copiam, colam e duplicam; Delete elimina."
+  ],
+  [
+   "Modelos, disposição e página",
+   "Um modelo substitui o diagrama atual por um fluxograma, um organigrama, um mapa mental ou um processo; «Desfazer» repõe o anterior. «De cima para baixo» e «Da esquerda para a direita» dispõem em árvore as formas ligadas. No cartão «Página» defina o fundo ou torne-o transparente, mostre a grelha, ligue ou desligue o ajuste à grelha e escolha a margem à volta do diagrama na imagem exportada."
+  ],
+  [
+   "Vista, exportação e projeto",
+   "Amplie com os botões por cima da área de desenho ou com Ctrl + roda do rato; «Ajustar o diagrama» mostra tudo e a ferramenta «Mover a vista» (ou Espaço + arrastar) desloca a vista. «Exportar» guarda o diagrama em PNG, JPEG, WebP, SVG ou PDF, de 1× a 4×, inteiro ou só a seleção. «Guardar projeto» cria um ficheiro .json que pode carregar depois com «Importar». O trabalho também é guardado automaticamente no navegador: «Importar» → «Restaurar trabalho não guardado». «Desfazer» e «Refazer» (Ctrl+Z, Ctrl+Y) funcionam para qualquer alteração; o «Registo» mostra o que foi feito."
+  ],
+  [
+   "Conjuntos de símbolos, imagens e páginas",
+   "Por cima das formas escolha um conjunto de símbolos: geral, fluxograma, UML, ER, BPMN ou rede. As extremidades de conector para UML e ER (herança, agregação, pé de galinha) estão no cartão «Estilo». Uma moldura ou um pool é um contentor: arraste-o pelo título e tudo o que está dentro move-se com ele. «Adicionar uma imagem» insere um ficheiro PNG, JPEG, WebP, GIF ou SVG no diagrama; fica guardado no projeto. No cartão «Organizar» rode uma forma 90° e agrupe formas (Ctrl+G) para as selecionar em conjunto. Por baixo da área de desenho estão as páginas do projeto: adicione uma página, dê-lhe um nome, elimine-a. A exportação oferece ainda GIF, TIFF e BMP, um PDF com todas as páginas, um PDF dividido em folhas A4 em tamanho real para diagramas grandes, e a impressão."
+  ],
+  [
+   "Imagem por baixo do diagrama",
+   "No cartão «Fundo» escolha «Imagem» e um ficheiro, ou envie uma imagem para aqui a partir de outra aplicação e marque «Onde colocar: Fundo». A imagem fica por baixo do desenho, sobre a cor da página, e preenche a área guardada; uma página vazia fica com o tamanho da imagem. É guardada em PNG, SVG, PDF e no projeto."
+  ]
+ ]
+}

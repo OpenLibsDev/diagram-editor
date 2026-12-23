@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primers passos",
+   "La configuració és a l’esquerra i l’àrea de dibuix a la dreta (en un telèfon, l’àrea de dibuix és a dalt). Fes clic en una forma de la targeta «Formes»: apareix al mig de la vista. O tria un diagrama fet a «Plantilles i disposició» i canvia’l. Tot es dibuixa al teu dispositiu; no es puja res."
+  ],
+  [
+   "Formes i text",
+   "Arrossega una forma per moure-la i arrossega els quadradets del marc per canviar-ne la mida. Fes doble clic en una forma per escriure-hi el text al mateix lloc: Ctrl+Retorn conserva el text, Esc descarta el canvi. El mateix text, el tipus de lletra, la mida, la negreta i la cursiva són a la targeta «Text i tipus de lletra», amb el color del text i l’alineació. El text llarg s’ajusta dins la forma."
+  ],
+  [
+   "Connectors",
+   "Selecciona una forma: apareixen quatre punts rodons als costats. Arrossega des d’un punt fins a una altra forma i es dibuixa un connector; queda enganxat i segueix totes dues formes quan les mous. Deixa’l anar en un espai buit per deixar un extrem lliure i arrossega l’extrem a una forma més tard. En un telèfon fes servir l’eina «Connecta»: toca la primera forma i després la segona. A la targeta «Estil» tria el tipus de connector (recte, en angles rectes, corb), les fletxes dels extrems i l’estil de línia; un connector pot tenir una etiqueta. Colzes: un connector seleccionat mostra una petita nansa a cada tram; arrossega-la per moure el tram (la línia continua en angles rectes i els extrems continuen units). Doble clic a la línia afegeix un colze (un quadrat que pots arrossegar), doble clic al quadrat el treu, i «Restableix els colzes» a la targeta «Estil» torna a traçar la línia automàticament."
+  ],
+  [
+   "Selecció i organització",
+   "Un clic selecciona un element, Maj+clic l’afegeix a la selecció, arrossegar en un espai buit selecciona tot el que hi ha dins el marc, Ctrl+A ho selecciona tot. La targeta «Organitza» alinea les formes seleccionades, iguala els espais entre elles, canvia quina queda al davant, duplica i elimina. Les tecles de fletxa mouen la selecció un pas de quadrícula (un píxel amb Maj); Ctrl+C, Ctrl+V i Ctrl+D copien, enganxen i dupliquen; Supr elimina."
+  ],
+  [
+   "Plantilles, disposició i pàgina",
+   "Una plantilla substitueix el diagrama actual per un diagrama de flux, un organigrama, un mapa mental o un procés; «Desfés» recupera l’anterior. «De dalt a baix» i «D’esquerra a dreta» col·loquen les formes connectades en arbre. A la targeta «Pàgina» defineix el fons o fes-lo transparent, mostra la quadrícula, activa o desactiva l’ajust a la quadrícula i tria el marge al voltant del diagrama a la imatge exportada."
+  ],
+  [
+   "Vista, exportació i projecte",
+   "Amplia amb els botons de sobre l’àrea de dibuix o amb Ctrl + roda del ratolí; «Ajusta el diagrama» ho mostra tot i l’eina «Mou la vista» (o Espai + arrossegar) desplaça la vista. «Exporta» desa el diagrama com a PNG, JPEG, WebP, SVG o PDF, d’1× a 4×, sencer o només la selecció. «Desa el projecte» crea un fitxer .json que pots carregar després amb «Importa». La feina també es desa automàticament al navegador: «Importa» → «Restaura el treball no desat». «Desfés» i «Refés» (Ctrl+Z, Ctrl+Y) serveixen per a qualsevol canvi; el «Registre» mostra què s’ha fet."
+  ],
+  [
+   "Conjunts de símbols, imatges i pàgines",
+   "Damunt de les formes tria un conjunt de símbols: general, diagrama de flux, UML, ER, BPMN o xarxa. Els extrems de connector per a UML i ER (herència, agregació, pota de gall) són a la targeta «Estil». Un marc o un pool és un contenidor: arrossega’l pel títol i tot el que hi ha dins es mou amb ell. «Afegeix una imatge» insereix un fitxer PNG, JPEG, WebP, GIF o SVG al diagrama; es desa dins el projecte. A la targeta «Organitza» gira una forma 90° i agrupa formes (Ctrl+G) perquè se seleccionin juntes. Sota l’àrea de dibuix hi ha les pàgines del projecte: afegeix una pàgina, posa-li nom, elimina-la. L’exportació també ofereix GIF, TIFF i BMP, un PDF amb totes les pàgines, un PDF dividit en fulls A4 a mida real per a diagrames grans, i la impressió."
+  ],
+  [
+   "Imatge sota el diagrama",
+   "A la targeta «Fons» trieu «Imatge» i un fitxer, o envieu aquí una imatge des d’una altra aplicació i marqueu «On posar-ho: Fons». La imatge queda sota el dibuix, damunt del color de la pàgina, i omple l’àrea que es desa; una pàgina buida pren la mida de la imatge. Es desa en PNG, SVG, PDF i al projecte."
+  ]
+ ]
+}
