@@ -6,6 +6,13 @@
 
 [Live app](https://openlibs.dev/en/app/diagram-editor/) · [Documentation](https://openlibs.dev/en/lib/diagram-editor/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/diagram-editor) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
+<a href="https://openlibs.dev/en/app/diagram-editor/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenLibsDev/diagram-editor/main/.github/screenshots/dark.png">
+    <img src="https://raw.githubusercontent.com/OpenLibsDev/diagram-editor/main/.github/screenshots/light.png" alt="Diagram editor: the app" width="880">
+  </picture>
+</a>
+
 `@openlibsdev/diagram-editor` is the code of the free [Diagram editor](https://openlibs.dev/en/app/diagram-editor/) app on OpenLibs, in two parts:
 
 - **the library** — `import DiagramEditor from "@openlibsdev/diagram-editor"`: an ES module with no interface and no texts, for your own UI;
