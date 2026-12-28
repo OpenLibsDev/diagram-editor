@@ -1,6 +1,7 @@
 /* diagram-editor — only what Bootstrap has no class for. */
 /* the drawing area: an <svg> the pointer works on, and the text field placed over the item being edited */
-.de-stage { height: min(72vh, 760px); min-height: 380px; background: var(--bs-secondary-bg); }
+/* a transparent page is seen on the theme's own background, light or dark (the colors left to the drawing follow it) */
+.de-stage { height: min(72vh, 760px); min-height: 380px; background: var(--bs-body-bg); }
 .de-stage svg { touch-action: none; user-select: none; -webkit-user-select: none; outline: none; cursor: default; }
 .de-stage svg[data-tool="pan"] { cursor: grab; }
 .de-stage svg[data-tool="connect"] { cursor: crosshair; }

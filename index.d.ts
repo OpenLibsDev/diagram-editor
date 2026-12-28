@@ -51,6 +51,8 @@ declare const DiagramEditor: {
   readonly bounds: (d?: any, ids?: any) => any;
   /** Deep copy of a diagram. */
   readonly clone: (d?: any) => any;
+  /** The colors a shape or line is really drawn with: the "auto" ones worked out for its page — fill, stroke, text color and the color under its text. */
+  readonly colorsOf: (d?: any, it?: any, opts?: any) => any;
   /** Shapes lying inside a container. */
   readonly contents: (d?: any, c?: any) => any;
   /** Creates an empty diagram. */
@@ -159,6 +161,8 @@ declare const DiagramEditor: {
   readonly setProjectHook: (fn?: any) => any;
   /** Sets a function that formats designators in labels. */
   readonly setRefText: (fn?: any) => any;
+  /** Sets the color a transparent page is seen on — the light or dark background of your page: setTheme({ surface: "#212529" }). The "auto" colors follow it. */
+  readonly setTheme: (o?: any) => any;
   /** How a diagram is cut into A4 sheets at real size: orientation, columns, rows, tile size. */
   readonly sheetPlan: (box?: any) => any;
   /** Rounds a coordinate to the grid when snapping is on. */
@@ -216,6 +220,7 @@ export declare const align: typeof DiagramEditor["align"];
 export declare const anchor: typeof DiagramEditor["anchor"];
 export declare const bounds: typeof DiagramEditor["bounds"];
 export declare const clone: typeof DiagramEditor["clone"];
+export declare const colorsOf: typeof DiagramEditor["colorsOf"];
 export declare const contents: typeof DiagramEditor["contents"];
 export declare const createDiagram: typeof DiagramEditor["createDiagram"];
 export declare const createProject: typeof DiagramEditor["createProject"];
@@ -270,6 +275,7 @@ export declare const setCornerJoins: typeof DiagramEditor["setCornerJoins"];
 export declare const setDecorations: typeof DiagramEditor["setDecorations"];
 export declare const setProjectHook: typeof DiagramEditor["setProjectHook"];
 export declare const setRefText: typeof DiagramEditor["setRefText"];
+export declare const setTheme: typeof DiagramEditor["setTheme"];
 export declare const sheetPlan: typeof DiagramEditor["sheetPlan"];
 export declare const snap: typeof DiagramEditor["snap"];
 export declare const splitWire: typeof DiagramEditor["splitWire"];

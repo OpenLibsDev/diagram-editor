@@ -80,6 +80,9 @@
             <label class="form-label small mb-1" for="stroke" data-i18n="lbl.stroke">Line color</label>
             <input id="stroke" data-key="stroke" type="color" class="form-control form-control-color">
           </div>
+          <div class="col-12" data-for="any">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-act="autoColors"><i class="bi bi-circle-half me-1" aria-hidden="true"></i><span data-i18n="btn.autoColors">Default colors</span></button>
+          </div>
           <div class="col-12" data-for="node">
             <label class="form-label small mb-1 d-flex justify-content-between" for="opacity"><span data-i18n="lbl.opacity">Fill opacity</span><output id="opacityOut" class="de-num"></output></label>
             <input type="range" id="opacity" data-key="opacity" class="form-range" min="0.05" max="1" step="0.05">

@@ -505,6 +505,7 @@
  "dots.on": "Alltaf",
  "dots.off": "Aldrei",
  "btn.resetBends": "Endurstilla beygjur",
+ "btn.autoColors": "Sjálfgefnir litir",
  "hint.bends": "Dragðu bút eða ferning til að beygja línuna; tvísmelltu á línuna til að bæta við beygju, á ferning til að fjarlægja hana.",
  "lbl.junctions": "Sjálfvirkir tengipunktar á vírum",
  "logBend": "Lína beygð",

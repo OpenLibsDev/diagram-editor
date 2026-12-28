@@ -505,6 +505,7 @@
  "dots.on": "Immer",
  "dots.off": "Nie",
  "btn.resetBends": "Knicke zurücksetzen",
+ "btn.autoColors": "Standardfarben",
  "hint.bends": "Ziehen Sie ein Segment oder ein Quadrat, um die Linie zu knicken; Doppelklick auf die Linie fügt einen Knick hinzu, Doppelklick auf ein Quadrat entfernt ihn.",
  "lbl.junctions": "Automatische Verbindungspunkte auf Leitungen",
  "logBend": "Linie geknickt",

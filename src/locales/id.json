@@ -505,6 +505,7 @@
  "dots.on": "Selalu",
  "dots.off": "Tidak pernah",
  "btn.resetBends": "Atur ulang tekukan",
+ "btn.autoColors": "Warna bawaan",
  "hint.bends": "Seret segmen atau kotak untuk menekuk garis; klik ganda pada garis menambah tekukan, klik ganda pada kotak menghapusnya.",
  "lbl.junctions": "Titik sambungan otomatis pada kabel",
  "logBend": "Garis ditekuk",

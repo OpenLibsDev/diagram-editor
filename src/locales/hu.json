@@ -505,6 +505,7 @@
  "dots.on": "Mindig",
  "dots.off": "Soha",
  "btn.resetBends": "Törések visszaállítása",
+ "btn.autoColors": "Alapértelmezett színek",
  "hint.bends": "Húzzon egy szakaszt vagy négyzetet a vonal megtöréséhez; dupla kattintás a vonalon törést ad hozzá, dupla kattintás egy négyzeten eltávolítja.",
  "lbl.junctions": "Automatikus csomópontjelek a vezetékeken",
  "logBend": "Vonal megtörve",

@@ -505,6 +505,7 @@
  "dots.on": "Zawsze",
  "dots.off": "Nigdy",
  "btn.resetBends": "Resetuj załamania",
+ "btn.autoColors": "Kolory domyślne",
  "hint.bends": "Przeciągnij odcinek lub kwadracik, aby załamać linię; dwuklik na linii dodaje załamanie, dwuklik na kwadraciku je usuwa.",
  "lbl.junctions": "Automatyczne kropki węzłów na przewodach",
  "logBend": "Załamano linię",

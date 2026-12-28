@@ -505,6 +505,7 @@
  "dots.on": "Uvijek",
  "dots.off": "Nikad",
  "btn.resetBends": "Poništi lomove",
+ "btn.autoColors": "Zadane boje",
  "hint.bends": "Povucite segment ili kvadratić da biste savili liniju; dvoklik na liniju dodaje lom, dvoklik na kvadratić ga uklanja.",
  "lbl.junctions": "Automatske točke spajanja na vodičima",
  "logBend": "Linija savijena",

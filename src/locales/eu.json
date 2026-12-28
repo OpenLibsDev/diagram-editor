@@ -505,6 +505,7 @@
  "dots.on": "Beti",
  "dots.off": "Inoiz ez",
  "btn.resetBends": "Berrezarri tolesturak",
+ "btn.autoColors": "Kolore lehenetsiak",
  "hint.bends": "Arrastatu segmentu bat edo karratu bat lerroa tolesteko; klik bikoitza lerroan tolestura gehitzen du, karratu batean kentzen du.",
  "lbl.junctions": "Lotune-puntu automatikoak harietan",
  "logBend": "Lerroa tolestuta",

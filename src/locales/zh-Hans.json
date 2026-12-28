@@ -505,6 +505,7 @@
  "dots.on": "始终",
  "dots.off": "从不",
  "btn.resetBends": "重置折点",
+ "btn.autoColors": "默认颜色",
  "hint.bends": "拖动线段或小方块可折弯线条；双击线条添加折点，双击小方块删除折点。",
  "lbl.junctions": "导线上自动显示连接点",
  "logBend": "线条已折弯",

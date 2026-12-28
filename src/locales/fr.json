@@ -505,6 +505,7 @@
  "dots.on": "Toujours",
  "dots.off": "Jamais",
  "btn.resetBends": "Réinitialiser les coudes",
+ "btn.autoColors": "Couleurs par défaut",
  "hint.bends": "Faites glisser un segment ou un carré pour couder la ligne ; double-cliquez sur la ligne pour ajouter un coude, sur un carré pour le supprimer.",
  "lbl.junctions": "Points de jonction automatiques sur les fils",
  "logBend": "Ligne coudée",

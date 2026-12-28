@@ -505,6 +505,7 @@
  "dots.on": "Sempre",
  "dots.off": "Mai",
  "btn.resetBends": "Restableix els colzes",
+ "btn.autoColors": "Colors per defecte",
  "hint.bends": "Arrossega un segment o un quadrat per doblegar la línia; doble clic a la línia afegeix un colze, doble clic a un quadrat el treu.",
  "lbl.junctions": "Punts d’unió automàtics als fils",
  "logBend": "Línia doblegada",

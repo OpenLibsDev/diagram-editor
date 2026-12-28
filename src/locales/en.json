@@ -505,6 +505,7 @@
  "dots.on": "Always",
  "dots.off": "Never",
  "btn.resetBends": "Reset bends",
+ "btn.autoColors": "Default colors",
  "hint.bends": "Drag a segment or a square to bend the line; double-click the line to add a bend, double-click a square to remove it.",
  "lbl.junctions": "Automatic junction dots on wires",
  "logBend": "Line bent",

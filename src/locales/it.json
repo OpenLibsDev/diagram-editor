@@ -505,6 +505,7 @@
  "dots.on": "Sempre",
  "dots.off": "Mai",
  "btn.resetBends": "Azzera le pieghe",
+ "btn.autoColors": "Colori predefiniti",
  "hint.bends": "Trascina un segmento o un quadratino per piegare la linea; doppio clic sulla linea aggiunge una piega, doppio clic su un quadratino la rimuove.",
  "lbl.junctions": "Punti di giunzione automatici sui fili",
  "logBend": "Linea piegata",

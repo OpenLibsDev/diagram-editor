@@ -505,6 +505,7 @@
  "dots.on": "Întotdeauna",
  "dots.off": "Niciodată",
  "btn.resetBends": "Resetează frângerile",
+ "btn.autoColors": "Culori implicite",
  "hint.bends": "Trage un segment sau un pătrățel pentru a frânge linia; dublu clic pe linie adaugă o frângere, dublu clic pe un pătrățel o elimină.",
  "lbl.junctions": "Puncte de joncțiune automate pe fire",
  "logBend": "Linie frântă",

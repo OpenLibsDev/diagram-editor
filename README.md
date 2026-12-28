@@ -91,6 +91,7 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `DiagramEditor.anchor(n, side)` — Point in the middle of a side of a shape's outline (taking rotation into account).
 - `DiagramEditor.bounds(d, ids)` — Box around the given items (or all of them); null for an empty diagram.
 - `DiagramEditor.clone(d)` — Deep copy of a diagram.
+- `DiagramEditor.colorsOf(d, it, opts)` — The colors a shape or line is really drawn with: the "auto" ones worked out for its page — fill, stroke, text color and the color under its text.
 - `DiagramEditor.contents(d, c)` — Shapes lying inside a container.
 - `DiagramEditor.createDiagram()` — Creates an empty diagram.
 - `DiagramEditor.createProject()` — Creates a project with pages.
@@ -145,6 +146,7 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `DiagramEditor.setDecorations(fn)` — Sets a function that draws a page decoration (for example a drawing frame and title block).
 - `DiagramEditor.setProjectHook(fn)` — Sets a function called on every project being opened (to migrate or complete its data).
 - `DiagramEditor.setRefText(fn)` — Sets a function that formats designators in labels.
+- `DiagramEditor.setTheme(o)` — Sets the color a transparent page is seen on — the light or dark background of your page: setTheme({ surface: "#212529" }). The "auto" colors follow it.
 - `DiagramEditor.sheetPlan(box)` — How a diagram is cut into A4 sheets at real size: orientation, columns, rows, tile size.
 - `DiagramEditor.snap(d, v)` — Rounds a coordinate to the grid when snapping is on.
 - `DiagramEditor.splitWire(d, edgeId, x, y)` — Splits a wire at a point with a junction; returns the junction shape, or null.

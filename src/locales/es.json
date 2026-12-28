@@ -505,6 +505,7 @@
  "dots.on": "Siempre",
  "dots.off": "Nunca",
  "btn.resetBends": "Restablecer codos",
+ "btn.autoColors": "Colores predeterminados",
  "hint.bends": "Arrastra un segmento o un cuadrado para doblar la línea; doble clic en la línea añade un codo, doble clic en un cuadrado lo quita.",
  "lbl.junctions": "Puntos de unión automáticos en los cables",
  "logBend": "Línea doblada",

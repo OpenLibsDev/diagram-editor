@@ -505,6 +505,7 @@
  "dots.on": "Her zaman",
  "dots.off": "Asla",
  "btn.resetBends": "Kırılmaları sıfırla",
+ "btn.autoColors": "Varsayılan renkler",
  "hint.bends": "Çizgiyi kırmak için bir parçayı veya kareyi sürükleyin; çizgiye çift tıklama kırılma ekler, kareye çift tıklama kaldırır.",
  "lbl.junctions": "Kablolarda otomatik bağlantı noktaları",
  "logBend": "Çizgi kırıldı",

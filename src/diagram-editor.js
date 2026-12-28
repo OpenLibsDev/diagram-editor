@@ -6,12 +6,16 @@
  *
  * A diagram is a plain object (JSON):
  *   { version, page: { background, transparent, grid, snap, gridSize, padding, image? },
+ *   (a new page is transparent: it is seen on the surface the page shows it on, see setTheme),
  *   page.image (optional): a picture under the drawing, over the background color: { src, fit: cover|contain|stretch|tile, opacity, w, h }
  *   (w, h: the picture's own size, used by "tile"; the picture fills the export area),
  *     nodes: [{ id, type, x, y, w, h, rot, group, text, fill, opacity, stroke, strokeWidth, dash,
  *               textColor, fontSize, family, bold, italic, align, src }],
  *     edges: [{ id, from, to, fromSide, toSide, kind, startArrow, endArrow,
  *               stroke, strokeWidth, dash, text, textColor, fontSize, family, bold, italic }] }
+ * A color (fill, stroke, textColor) is "#rrggbb", "none" or "auto": "auto" (what a new item starts with) is chosen to
+ * read on what is behind it: dark lines and text and white shapes on a light page, light lines and text and shapes a
+ * little lighter than the page on a dark one; a text inside a filled shape reads on that fill (see setTheme, colorsOf).
  * x, y, w, h is the box of the node as it is seen; rot (0 | 90 | 180 | 270) turns the
  * outline inside that box, the text stays upright. group: nodes with the same value
  * are selected together. src: the picture of an "image" node (a data: URL).
@@ -29,6 +33,7 @@
  *   const a = DiagramEditor.addNode(d, "terminator", 40, 40, { text: "Start" });
  *   const b = DiagramEditor.addNode(d, "rect", 40, 160, { text: "Step" });
  *   DiagramEditor.addEdge(d, a.id, b.id);
+ *   DiagramEditor.setTheme({ surface: "#212529" });   // a dark page: "auto" colors and a transparent page follow it
  *   const svg = DiagramEditor.toSVG(d);               // a string
  *   const canvas = DiagramEditor.toCanvas(d, { scale: 2 });
  *
@@ -329,18 +334,18 @@ const IMAGE_LIMIT = 3 * 1024 * 1024;                                            
 /* Diagrams read best in a sans-serif face: DejaVu Sans (font-forge's embedded family, Latin + Cyrillic + Greek) when
    the page has it, else font-forge's own default family. */
 const DEFAULT_FAMILY = textFontData.defaults.family;
-const NODE_DEFAULTS = Object.freeze({ text: "", fill: "#ffffff", opacity: 1, stroke: "#1f2937", strokeWidth: 2, dash: "solid", textColor: "#111827",
+const NODE_DEFAULTS = Object.freeze({ text: "", fill: "auto", opacity: 1, stroke: "auto", strokeWidth: 2, dash: "solid", textColor: "auto",
     fontSize: 14, family: DEFAULT_FAMILY, bold: false, italic: false, align: "center", rot: 0 });
 const DOTS = ["auto", "on", "off"];
-const EDGE_DEFAULTS = Object.freeze({ fromSide: "auto", toSide: "auto", fromPin: -1, toPin: -1, dots: "auto", kind: "elbow", startArrow: "none", endArrow: "triangle", stroke: "#1f2937",
-    strokeWidth: 2, dash: "solid", text: "", textColor: "#111827", fontSize: 12, family: DEFAULT_FAMILY, bold: false, italic: false });
-const PAGE_DEFAULTS = Object.freeze({ background: "#ffffff", transparent: false, grid: true, snap: true, gridSize: 10, padding: 24, junctions: true });
+const EDGE_DEFAULTS = Object.freeze({ fromSide: "auto", toSide: "auto", fromPin: -1, toPin: -1, dots: "auto", kind: "elbow", startArrow: "none", endArrow: "triangle", stroke: "auto",
+    strokeWidth: 2, dash: "solid", text: "", textColor: "auto", fontSize: 12, family: DEFAULT_FAMILY, bold: false, italic: false });
+const PAGE_DEFAULTS = Object.freeze({ background: "#ffffff", transparent: true, grid: true, snap: true, gridSize: 10, padding: 24, junctions: true });
 
 /* ===== the diagram ===== */
 const PAGE_IMAGE_FITS = ["cover", "contain", "stretch", "tile"];
 const num = (v, d, min, max) => { v = parseFloat(v); if (!isFinite(v)) v = d; if (min != null) v = Math.max(min, v); if (max != null) v = Math.min(max, v); return v; };
 const pick = (v, list, d) => (list.indexOf(v) >= 0 ? v : d);
-const color = (v, d) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : (v === "none" ? "none" : d));
+const color = (v, d) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : (v === "none" || v === "auto" ? v : d));
 const str = (v, max) => (v == null ? "" : String(v).slice(0, max));
 const IMAGE_SRC = /^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/;
 function textProps(src, def) {
@@ -356,7 +361,7 @@ function normalizeNode(n) {
     const out = Object.assign({ id: str(n.id, 40), type: type, x: r2(num(n.x, 0)), y: r2(num(n.y, 0)), w: r2(num(n.w, sh.size[0], MIN_SIZE, 6000)),
         h: r2(num(n.h, sh.size[1], MIN_SIZE, 6000)), rot: sh.fixed ? 0 : pick(+n.rot, [0, 90, 180, 270], 0), group: str(n.group, 40),
         ref: str(n.ref, 20), value: str(n.value, 60),
-        fill: color(n.fill, sh.container ? "#f3f4f6" : D.fill), opacity: num(n.opacity, D.opacity, 0.05, 1), stroke: color(n.stroke, D.stroke),
+        fill: color(n.fill, D.fill), opacity: num(n.opacity, D.opacity, 0.05, 1), stroke: color(n.stroke, D.stroke),
         strokeWidth: num(n.strokeWidth, D.strokeWidth, 0, 20), dash: pick(n.dash, Object.keys(DASHES), D.dash), align: pick(n.align, ALIGNS, sh.align || D.align) }, textProps(n, D));
     if (type === "image") out.src = src;
     if (typeof n.closed === "boolean") out.closed = n.closed;                            // a switch's position (schematic editor)
@@ -383,7 +388,7 @@ function normalizeEdge(e) {
 /* Any object -> a valid diagram: unknown values replaced by defaults, ids made unique, edges to missing nodes dropped. */
 function normalize(d) {
     d = d || {}; const p = d.page || {}, PD = PAGE_DEFAULTS, seen = {};
-    const out = { version: 1, page: { background: color(p.background, PD.background), transparent: !!p.transparent, grid: p.grid == null ? PD.grid : !!p.grid,
+    const out = { version: 1, page: { background: /^#[0-9a-f]{6}$/i.test(p.background) ? p.background.toLowerCase() : PD.background, transparent: p.transparent == null ? PD.transparent : !!p.transparent, grid: p.grid == null ? PD.grid : !!p.grid,
         snap: p.snap == null ? PD.snap : !!p.snap, gridSize: num(p.gridSize, PD.gridSize, 2, 100), padding: num(p.padding, PD.padding, 0, 400),
         junctions: p.junctions == null ? PD.junctions : !!p.junctions, refStyle: p.refStyle === "gost" ? "gost" : "iec" }, nodes: [], edges: [] };
     const im = p.image;
@@ -971,6 +976,59 @@ function visualBox(n) {
     return unionBox(b, labelPlace(n).box);
 }
 
+/* ===== colors left to the drawing ("auto") =====
+   They are chosen to read on the page: its color, or, for a transparent page, the surface it is seen on — the app's light
+   or dark theme, setTheme({ surface }) (white until set), or opts.surface of one drawing (printing: white paper). On a
+   light page they are the colors of before (dark lines and text, white shapes, light grey bands); on a dark page light
+   lines and text, shapes a little lighter than the page. A text inside a filled shape reads on that fill. */
+let surface = "#ffffff";
+/* "#rgb", "#rrggbb" or "rgb(…)" -> "#rrggbb"; null for anything else and for a see-through color */
+function hex6(c) {
+    c = String(c == null ? "" : c).trim().toLowerCase();
+    let m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(c);
+    if (m) return "#" + m[1] + m[1] + m[2] + m[2] + m[3] + m[3];
+    if (/^#[0-9a-f]{6}$/.test(c)) return c;
+    m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/.exec(c);
+    if (!m || (m[4] != null && parseFloat(m[4]) / (/%$/.test(m[4]) ? 100 : 1) < 0.5)) return null;
+    return "#" + [m[1], m[2], m[3]].map((v) => ("0" + Math.round(Math.min(255, +v)).toString(16)).slice(-2)).join("");
+}
+/* The surface a transparent page is seen on (the app's theme): setTheme({ surface: "#212529" }) -> { surface } */
+function setTheme(o) { const v = hex6(o && o.surface); if (v) surface = v; return { surface: surface }; }
+const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+function luminance(h) {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, c = rgbOf(h);
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+}
+const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+function mix(a, b, k) { const x = rgbOf(a), y = rgbOf(b); return "#" + x.map((v, i) => ("0" + Math.round(v + (y[i] - v) * k).toString(16)).slice(-2)).join(""); }
+const INK_LIGHT_PAGE = { stroke: "#1f2937", text: "#111827", fill: "#ffffff", band: "#f3f4f6", sheet: "#000000" }, TEXT_DARK_PAGE = "#f3f4f6";
+/* the text color ("auto") that reads on this color */
+function textOn(bg) { const L = luminance(bg); return contrast(L, luminance(INK_LIGHT_PAGE.text)) >= contrast(L, luminance(TEXT_DARK_PAGE)) ? INK_LIGHT_PAGE.text : TEXT_DARK_PAGE; }
+/* the page as a drawing sees it: { paper, dark, stroke, text, fill, band, sheet } — "auto" on that page */
+function palette(d, opts) {
+    const paper = d.page.transparent ? (hex6(opts && opts.surface) || surface) : d.page.background;
+    if (textOn(paper) === INK_LIGHT_PAGE.text) return Object.assign({ paper: paper, dark: false }, INK_LIGHT_PAGE);
+    return { paper: paper, dark: true, stroke: "#e5e7eb", text: TEXT_DARK_PAGE, fill: mix(paper, "#ffffff", 0.08), band: mix(paper, "#ffffff", 0.16), sheet: TEXT_DARK_PAGE };
+}
+/* an item's colors as they are drawn ("auto" replaced): { fill, stroke, textColor, under } for a node, { stroke, textColor,
+   under } for a connector; under: the color its text is seen on */
+function inked(it, pal) {
+    const sh = it.type ? SHAPES[it.type] : null, stroke = it.stroke === "auto" ? pal.stroke : it.stroke;
+    if (!sh) return { stroke: stroke, textColor: it.textColor === "auto" ? textOn(pal.paper) : it.textColor, under: pal.paper };
+    const fill = it.fill === "auto" ? (sh.container ? pal.band : pal.fill) : it.fill;
+    // a text item, a label outside its symbol, a picture or a shape without fill: the text is on the page
+    const onFill = !sh.plain && !sh.label && !sh.image && fill !== "none";
+    const under = onFill ? mix(pal.paper, fill, it.opacity == null ? 1 : it.opacity) : pal.paper;
+    return { fill: fill, stroke: stroke, textColor: it.textColor === "auto" ? textOn(under) : it.textColor, under: under };
+}
+/* colorsOf(diagram, nodeOrEdge, opts?) -> the item's colors as they are drawn (for a page's color fields) */
+function colorsOf(d, it, opts) { return inked(it, palette(d, opts)); }
+/* the sheet's lines and texts ("auto"): black on a light page, light on a dark one */
+function sheetInk(p, pal) {
+    if (p.stroke !== "auto" && p.fill !== "auto") return p;
+    return Object.assign({}, p, p.stroke === "auto" ? { stroke: pal.sheet } : null, p.fill === "auto" ? { fill: pal.sheet } : null);
+}
+
 /* ===== drawing ===== */
 function arrowHeads(kind, tip, angle, e, paper) {
     const s = 6 + e.strokeWidth * 2.5, cos = Math.cos(angle), sin = Math.sin(angle);
@@ -1036,9 +1094,10 @@ function nodeText(n, out, late, paper) {
      { type: "image", id, href, w, h, tf }
    opts.skipText: id of the item whose text is being edited on the page (not drawn). */
 function primitives(d, opts) {
-    opts = opts || {}; const out = [], late = [], paper = d.page.transparent ? "#ffffff" : d.page.background;
-    if (!opts.ids && !opts.noSheet) { const dec = decoration(d); if (dec && dec.prims) dec.prims.forEach((p) => out.push(p)); }   // the sheet first, under everything
-    d.nodes.forEach((n) => {
+    opts = opts || {}; const out = [], late = [], pal = palette(d, opts), paper = pal.paper;
+    if (!opts.ids && !opts.noSheet) { const dec = decoration(d); if (dec && dec.prims) dec.prims.forEach((p) => out.push(sheetInk(p, pal))); }   // the sheet first, under everything
+    d.nodes.forEach((n0) => {
+        const n = Object.assign({}, n0, inked(n0, pal));                                 // its colors as drawn
         const sh = SHAPES[n.type], l = localSize(n), w = l[0], h = l[1], tf = placement(n);
         const stroke = n.strokeWidth > 0 ? n.stroke : "none", sw = n.strokeWidth * (sh.thick || 1), dash = DASHES[n.dash];
         const part = (dd, fill, more) => { if (dd) out.push(Object.assign({ type: "path", id: n.id, d: dd, tf: tf, fill: fill, stroke: stroke, strokeWidth: sw, dash: dash, join: "round" }, more)); };
@@ -1059,8 +1118,9 @@ function primitives(d, opts) {
         }
         if ((sh.label ? labelText(n) : n.text) && opts.skipText !== n.id) nodeText(n, out, late, d.page.transparent ? null : d.page.background);
     });
-    d.edges.forEach((e) => {
-        const r = route(d, e); if (!r) return;
+    d.edges.forEach((e0) => {
+        const r = route(d, e0); if (!r) return;
+        const e = Object.assign({}, e0, inked(e0, pal));
         out.push({ type: "path", id: e.id, d: r.d, fill: "none", stroke: e.stroke, strokeWidth: e.strokeWidth, dash: DASHES[e.dash], join: "round", cap: "round" });
         arrowHeads(e.startArrow, r.start, r.startAngle, e, paper).concat(arrowHeads(e.endArrow, r.end, r.endAngle, e, paper)).forEach((p) => out.push(p));
         if (e.text && opts.skipText !== e.id) {
@@ -1069,7 +1129,7 @@ function primitives(d, opts) {
             textPrims(e, lines, r.label.y - (lines.length * lh) / 2, r.label.x, "center", e.id).forEach((p) => out.push(p));
         }
     });
-    junctions(d).forEach((j) => out.push({ type: "path", id: j.id, d: P("M", j.x - j.r, j.y, "A", j.r, j.r, 0, 1, 1, j.x + j.r, j.y, "A", j.r, j.r, 0, 1, 1, j.x - j.r, j.y, "Z"), fill: j.fill, stroke: "none", strokeWidth: 0 }));
+    junctions(d).forEach((j) => out.push({ type: "path", id: j.id, d: P("M", j.x - j.r, j.y, "A", j.r, j.r, 0, 1, 1, j.x + j.r, j.y, "A", j.r, j.r, 0, 1, 1, j.x - j.r, j.y, "Z"), fill: j.fill === "auto" ? pal.stroke : j.fill, stroke: "none", strokeWidth: 0 }));
     return out.concat(late);
 }
 /* The area a picture of the diagram covers: the box around everything (labels under pictograms too) plus the page padding. */
@@ -1214,7 +1274,8 @@ async function loadFonts(d) {
 const FORMATS = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", tiff: "image/tiff", bmp: "image/bmp", svg: "image/svg+xml",
     pdf: "application/pdf", pdfSheets: "application/pdf", json: "application/json" };
 const SHEET = { w: 595.28, h: 841.89, margin: 28.35, overlap: 28.35 };                  // A4 in points; 10 mm margin, 10 mm shared by neighbouring sheets
-const opaque = (d) => Object.assign({}, d, { page: Object.assign({}, d.page, { transparent: false, background: d.page.transparent ? "#ffffff" : d.page.background }) });
+/* a picture of a format without transparency: a transparent page gets the surface it is seen on (as on the screen) */
+const opaque = (d, opts) => Object.assign({}, d, { page: Object.assign({}, d.page, { transparent: false, background: palette(d, opts).paper }) });
 /* How a diagram is cut into A4 sheets at its real size (1 px = 0.75 pt): { landscape, cols, rows, tile: [w, h] in px }.
    The orientation that needs fewer sheets wins. */
 function sheetPlan(box) {
@@ -1233,13 +1294,14 @@ function sheetPlan(box) {
      pdf                      one page of the picture's size per diagram; opts.pages: several diagrams -> several pages
      pdfSheets                the diagram at its real size on as many A4 sheets as it needs, neighbours sharing 10 mm
    opts: scale, ids (only these items), box; size (pdf): { width, height, fit } - every page that size (see sizedBox).
-   JPEG, GIF, BMP and PDF have no transparency: the page background (or white) is painted. */
+   opts.surface: what a transparent page is seen on (default: setTheme's). JPEG, GIF, BMP and PDF have no transparency: the
+   page background, or for a transparent page that surface, is painted. */
 async function toBlob(d, format, opts) {
     opts = Object.assign({}, opts);
     if (!FORMATS[format]) throw new Error("diagram-editor: unknown format " + format);
     if (format === "json") return new Blob([JSON.stringify(serialize(d), null, 1)], { type: FORMATS.json });
     if (format === "svg") return new Blob([toSVG(d, opts)], { type: FORMATS.svg });
-    const list = (format === "pdf" && Array.isArray(opts.pages) && opts.pages.length ? opts.pages : [d]).map((x) => (/^(jpeg|gif|bmp|pdf|pdfSheets)$/.test(format) ? opaque(x) : x));
+    const list = (format === "pdf" && Array.isArray(opts.pages) && opts.pages.length ? opts.pages : [d]).map((x) => (/^(jpeg|gif|bmp|pdf|pdfSheets)$/.test(format) ? opaque(x, opts) : x));
     await Promise.all(list.map((x) => Promise.all([loadFonts(x), loadImages(x)])));
     d = list[0];
     if (/^(png|jpeg|webp)$/.test(format)) return canvasBlob(toCanvas(d, opts), FORMATS[format], 0.92);
@@ -1467,7 +1529,7 @@ const DiagramEditor = {
     createDiagram, normalize, clone, find, findNode, findEdge, snap, addNode, addEdge, remove, duplicate, extract, insert,
     group, ungroup, withGroups, contents, withContents, rotate,
     anchor, route, nodeAt, edgeAt, itemsInRect, bounds, move, align, distribute, order, layoutTree,
-    wrapText, textBox, visualBox, cssFont, primitives, markup, exportBox, pageImageMarkup, sheetPlan, toSVG, toCanvas, toBlob, drawPrimitives, loadFonts, loadImages,
+    wrapText, textBox, visualBox, cssFont, primitives, markup, exportBox, pageImageMarkup, sheetPlan, toSVG, toCanvas, toBlob, drawPrimitives, loadFonts, loadImages, setTheme, colorsOf,
     createProject, normalizeProject, serialize, parse, template, pins, nearestPin, scalePath, labelPlace, DOTS, moveSegment, addBend, removeBend, resetBends, junctions, wirePoint, orthoThrough, splitWire, labelText, edgeEnds, distToSegment, setCornerJoins, setRefText, setProjectHook, registerShape, electricShape, setDecorations, decorationBox,
     textFontData, listNamedColors, namedColorTexts, findNamedColor
 };
@@ -1476,7 +1538,7 @@ export {
     createDiagram, normalize, clone, find, findNode, findEdge, snap, addNode, addEdge, remove, duplicate, extract, insert,
     group, ungroup, withGroups, contents, withContents, rotate,
     anchor, route, nodeAt, edgeAt, itemsInRect, bounds, move, align, distribute, order, layoutTree,
-    wrapText, textBox, visualBox, cssFont, primitives, markup, exportBox, pageImageMarkup, sheetPlan, toSVG, toCanvas, toBlob, drawPrimitives, loadFonts, loadImages,
+    wrapText, textBox, visualBox, cssFont, primitives, markup, exportBox, pageImageMarkup, sheetPlan, toSVG, toCanvas, toBlob, drawPrimitives, loadFonts, loadImages, setTheme, colorsOf,
     createProject, normalizeProject, serialize, parse, template, pins, nearestPin, scalePath, labelPlace, DOTS, moveSegment, addBend, removeBend, resetBends, junctions, wirePoint, orthoThrough, splitWire, labelText, edgeEnds, distToSegment, setCornerJoins, setRefText, setProjectHook, registerShape, electricShape, setDecorations, decorationBox,
     textFontData, listNamedColors, namedColorTexts, findNamedColor
 };

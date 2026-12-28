@@ -505,6 +505,7 @@
  "dots.on": "Vždy",
  "dots.off": "Nikdy",
  "btn.resetBends": "Zrušit zlomy",
+ "btn.autoColors": "Výchozí barvy",
  "hint.bends": "Přetažením úseku nebo čtverečku čáru zalomíte; dvojklik na čáru přidá zlom, dvojklik na čtvereček jej odebere.",
  "lbl.junctions": "Automatické tečky spojů na vodičích",
  "logBend": "Čára zalomena",

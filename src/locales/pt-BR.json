@@ -505,6 +505,7 @@
  "dots.on": "Sempre",
  "dots.off": "Nunca",
  "btn.resetBends": "Redefinir dobras",
+ "btn.autoColors": "Cores padrão",
  "hint.bends": "Arraste um segmento ou um quadrado para dobrar a linha; duplo clique na linha adiciona uma dobra, duplo clique em um quadrado remove-a.",
  "lbl.junctions": "Pontos de junção automáticos nos fios",
  "logBend": "Linha dobrada",

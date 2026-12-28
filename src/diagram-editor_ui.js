@@ -395,7 +395,8 @@ function placeEditor() {
     else { const r = D.route(doc, it), w = 180; b = { x: r.label.x - w / 2, y: r.label.y - it.fontSize * 1.6, w: w, h: it.fontSize * 3.2 }; }
     ta.style.left = (b.x - view.x) * z + "px"; ta.style.top = (b.y - view.y) * z + "px";
     ta.style.width = Math.max(60, b.w * z) + "px"; ta.style.height = Math.max(28, b.h * z) + "px";
-    ta.style.font = D.cssFont(Object.assign({}, it, { fontSize: it.fontSize * z })); ta.style.color = it.textColor;
+    const c = D.colorsOf(doc, it);                                                   // the colors it is drawn with ("auto" replaced)
+    ta.style.font = D.cssFont(Object.assign({}, it, { fontSize: it.fontSize * z })); ta.style.color = c.textColor; ta.style.backgroundColor = c.under;
     ta.style.textAlign = it.align || "center";
 }
 /* Text editing in place: a shape's or connector's text; in the schematic editor a component's value. */
@@ -454,6 +455,12 @@ function arrange(act) {
     const p = act.split("-");
     if (p[0] === "align") D.align(doc, sel, p[1]); else if (p[0] === "dist") D.distribute(doc, sel, p[1]); else if (p[0] === "order") D.order(doc, sel, p[1]);
     else if (p[0] === "rotate") { if (!D.rotate(doc, sel, p[1] === "left" ? -1 : 1)) return; }
+    else if (act === "autoColors") {                                                   // back to the colors that follow the page and its theme
+        const keys = (it) => (it.type ? ["fill", "stroke", "textColor"] : ["stroke", "textColor"]).filter(function (k) { return it[k] !== "auto" && it[k] !== "none"; });
+        const items = selNodes().concat(selEdges()).filter(function (it) { return keys(it).length; }); if (!items.length) return;
+        items.forEach(function (it) { keys(it).forEach(function (k) { it[k] = "auto"; }); });
+        setDoc(D.normalize(doc)); commit(t("btn.autoColors")); return;
+    }
     else if (act === "resetBends") { const es = selEdges().filter(function (x) { return x.points.length; }); if (!es.length) return; es.forEach(D.resetBends); commit(t("logBendsReset")); return; }
     else if (act === "group") { if (!D.group(doc, sel)) return; commit(t("logGrouped")); return; }
     else if (act === "ungroup") { if (!D.ungroup(doc, sel)) return; commit(t("logUngrouped")); return; }
@@ -484,7 +491,8 @@ function syncPanel() {
     fields().forEach(function (el) {
         const k = el.dataset.key, src = (EDGE_KEYS.indexOf(k) >= 0 && NODE_KEYS.indexOf(k) < 0 ? edges[0] : NODE_KEYS.indexOf(k) >= 0 && EDGE_KEYS.indexOf(k) < 0 ? nodes[0] : first);
         if (!src || src[k] == null) return;
-        if (el.type === "checkbox") el.checked = !!src[k]; else if (el.value !== String(src[k])) el.value = src[k];
+        const v = src[k] === "auto" ? D.colorsOf(doc, src)[k] : src[k];                // a color left to the drawing: the one it is drawn with now
+        if (el.type === "checkbox") el.checked = !!v; else if (el.value !== String(v)) el.value = v;
     });
     document.querySelectorAll("[data-page]").forEach(function (el) { const v = doc.page[el.dataset.page]; if (el.type === "checkbox") el.checked = !!v; else if (el.value !== String(v)) el.value = v; });
     if (bgBlock) bgBlock.set(pageBackground());
@@ -666,6 +674,8 @@ async function ensureSaveBlock() {
             pdfSized: true
         },
         name: function () { return fileStem(); },
+        // a transparent page is seen on the theme's surface (the "auto" colors follow it): a JPEG / PDF gets it under
+        surface: function () { return D.setTheme().surface; },
         // the page's own background: the block's Background is the same one as in the settings
         background: {
             types: ["transparent", "color", "image"], presets: false,
@@ -690,7 +700,8 @@ function exportProject() { saveFile(new Blob([JSON.stringify(D.serialize(project
 /* Prints the current page: the picture is put into the page's print area, which is all a printer sees (diagram-editor.css). */
 function printDiagram() {
     if (!doc.nodes.length && !doc.edges.length) { status("warning", t("err.empty")); return; }
-    D.loadFonts(doc).then(function () { $("printArea").innerHTML = D.toSVG(doc); window.print(); log("action", t("logPrinted")); });
+    // on paper: a transparent page is the white sheet, the colors left to the drawing dark, whatever the theme on the screen
+    D.loadFonts(doc).then(function () { $("printArea").innerHTML = D.toSVG(doc, { surface: "#ffffff" }); window.print(); log("action", t("logPrinted")); });
 }
 function loadProject(next) {
     project = next; doc = project.pages[project.current].diagram; sel = []; connectFrom = null; stopEditing(false);
@@ -845,6 +856,19 @@ function wire() {
     });
 }
 
+/* The page's light or dark theme: a transparent page is seen on it and the colors left to the drawing ("auto") follow it,
+   on the screen and in the saved pictures (DiagramEditor.setTheme). The drawing area shows the theme's own background. */
+function followTheme() {
+    const cs = getComputedStyle($("stageWrap"));                                       // the theme's background (Bootstrap), else the area's own
+    D.setTheme({ surface: cs.getPropertyValue("--bs-body-bg") || cs.backgroundColor });
+    if (API && API.ready) { render(); syncPanel(); }
+}
+function watchTheme() {
+    followTheme();
+    document.addEventListener("app:theme", function () { setTimeout(followTheme); });
+    new MutationObserver(followTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
+}
+
 let started = null;
 function init(options) {
     if (started) return started;
@@ -876,6 +900,7 @@ function init(options) {
         });
         I18N = app.texts();
         wire();
+        watchTheme();
         applyText();
         bgBlock = await mountBackground($("bgBlock"), {
             value: pageBackground(), types: ["transparent", "color", "image"], presets: false,

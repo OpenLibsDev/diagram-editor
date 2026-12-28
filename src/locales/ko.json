@@ -505,6 +505,7 @@
  "dots.on": "항상",
  "dots.off": "안 함",
  "btn.resetBends": "꺾임 초기화",
+ "btn.autoColors": "기본 색상",
  "hint.bends": "선분이나 사각형을 끌어 선을 꺾습니다. 선을 더블클릭하면 꺾임이 추가되고, 사각형을 더블클릭하면 제거됩니다.",
  "lbl.junctions": "배선의 자동 접속점",
  "logBend": "선을 꺾음",

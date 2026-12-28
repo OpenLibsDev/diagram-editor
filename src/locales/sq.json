@@ -505,6 +505,7 @@
  "dots.on": "Gjithmonë",
  "dots.off": "Kurrë",
  "btn.resetBends": "Rivendos thyerjet",
+ "btn.autoColors": "Ngjyrat e paracaktuara",
  "hint.bends": "Tërhiq një segment ose një katror për ta thyer vijën; klikim i dyfishtë mbi vijë shton një thyerje, mbi një katror e heq.",
  "lbl.junctions": "Pika lidhjeje automatike mbi telat",
  "logBend": "Vija u thye",
