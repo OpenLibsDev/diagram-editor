@@ -1,5 +1,7 @@
 # Diagram editor
 
+[![npm](https://img.shields.io/npm/v/@openlibsdev/diagram-editor?label=npm&color=0d6efd)](https://www.npmjs.com/package/@openlibsdev/diagram-editor) [![CI](https://github.com/OpenLibsDev/diagram-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenLibsDev/diagram-editor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-198754)](https://github.com/OpenLibsDev/diagram-editor/blob/main/LICENSE) [![Texts in 29 languages](https://img.shields.io/badge/texts-29_languages-6f42c1)](https://openlibs.dev/en/lib/diagram-editor/)
+
 **Diagram model and drawing: flowcharts, org charts, network and electrical diagrams. Shapes, connectors with automatic routing, groups, pages, templates, export to SVG, PNG and PDF. No DOM needed for the model.**
 
 [Live app](https://openlibs.dev/en/app/diagram-editor/) · [Documentation](https://openlibs.dev/en/lib/diagram-editor/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/diagram-editor) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
@@ -10,6 +12,8 @@
 - **the app** — `import { init } from "@openlibsdev/diagram-editor/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
 
 It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
+
+**Documentation in 29 languages:** [العربية](https://openlibs.dev/ar/lib/diagram-editor/) · [བོད་ཡིག](https://openlibs.dev/bo/lib/diagram-editor/) · [Català](https://openlibs.dev/ca/lib/diagram-editor/) · [Čeština](https://openlibs.dev/cs/lib/diagram-editor/) · [Deutsch](https://openlibs.dev/de/lib/diagram-editor/) · [English](https://openlibs.dev/en/lib/diagram-editor/) · [Español](https://openlibs.dev/es/lib/diagram-editor/) · [Euskara](https://openlibs.dev/eu/lib/diagram-editor/) · [فارسی](https://openlibs.dev/fa/lib/diagram-editor/) · [Français](https://openlibs.dev/fr/lib/diagram-editor/) · [עברית](https://openlibs.dev/he/lib/diagram-editor/) · [हिन्दी](https://openlibs.dev/hi/lib/diagram-editor/) · [Hrvatski](https://openlibs.dev/hr/lib/diagram-editor/) · [Magyar](https://openlibs.dev/hu/lib/diagram-editor/) · [Bahasa Indonesia](https://openlibs.dev/id/lib/diagram-editor/) · [Íslenska](https://openlibs.dev/is/lib/diagram-editor/) · [Italiano](https://openlibs.dev/it/lib/diagram-editor/) · [日本語](https://openlibs.dev/ja/lib/diagram-editor/) · [한국어](https://openlibs.dev/ko/lib/diagram-editor/) · [Polski](https://openlibs.dev/pl/lib/diagram-editor/) · [Português](https://openlibs.dev/pt/lib/diagram-editor/) · [Português (Brasil)](https://openlibs.dev/pt-BR/lib/diagram-editor/) · [Română](https://openlibs.dev/ro/lib/diagram-editor/) · [Русский](https://openlibs.dev/ru/lib/diagram-editor/) · [Shqip](https://openlibs.dev/sq/lib/diagram-editor/) · [Türkçe](https://openlibs.dev/tr/lib/diagram-editor/) · [Українська](https://openlibs.dev/uk/lib/diagram-editor/) · [简体中文](https://openlibs.dev/zh-Hans/lib/diagram-editor/) · [繁體中文](https://openlibs.dev/zh-Hant/lib/diagram-editor/)
 
 ## Install
 
@@ -165,6 +169,16 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/diagram-editor/ · TypeScript types: `index.d.ts`.
 
+## React, Vue and Svelte
+
+Ready components, one file each: they draw when they mount, follow new props and clean up when they unmount.
+
+- React 18 and 19: [`examples/react/Flowchart.jsx`](https://github.com/OpenLibsDev/diagram-editor/blob/main/examples/react/Flowchart.jsx)
+- Vue 3 (`<script setup>`): [`examples/vue/Flowchart.vue`](https://github.com/OpenLibsDev/diagram-editor/blob/main/examples/vue/Flowchart.vue)
+- Svelte 5 (runes): [`examples/svelte/Flowchart.svelte`](https://github.com/OpenLibsDev/diagram-editor/blob/main/examples/svelte/Flowchart.svelte)
+
+Install the library with npm, and give the page the import map of the files it loads at run time (above). With server rendering (Next.js, Nuxt, SvelteKit), show the component only in the browser. On the [documentation page](https://openlibs.dev/en/lib/diagram-editor/#usage) each one opens as a ready Vite project on StackBlitz.
+
 ## The app
 
 The whole app in a page of yours: Bootstrap 5.3 for the look, an import map for the modules, an element where the app goes.
@@ -280,12 +294,16 @@ It loads the package's own files from `../src/` and the rest from jsDelivr.
 | [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
 | [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
 | [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
-| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [harfbuzzjs](https://harfbuzz.github.io/harfbuzzjs) | 1.6.4 | MIT |
 | [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
 | [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
 | [jszip](https://github.com/Stuk/jszip) | 3.10.1 | (MIT OR GPL-3.0-or-later) |
 
 Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
+
+## Contributing
+
+Bug reports, ideas and better translations are welcome: see [CONTRIBUTING.md](https://github.com/OpenLibsDev/diagram-editor/blob/main/CONTRIBUTING.md). A security problem: please report it privately, as [SECURITY.md](https://github.com/OpenLibsDev/diagram-editor/blob/main/SECURITY.md) says.
 
 ## License
 
